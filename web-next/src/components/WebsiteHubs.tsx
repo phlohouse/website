@@ -1,7 +1,6 @@
-import { Footer } from './Footer'
-import { Header } from './Header'
+import { SiteHeader } from './site/SiteHeader'
+import { SiteFooter } from './site/SiteFooter'
 import { RoutedLink } from './RoutedLink'
-import { SectionRibbon } from './Flourishes'
 import { docSections, type DocPage, type DocSection } from '../lib/content'
 
 type HubTone = 'brand' | 'teal' | 'amber'
@@ -169,13 +168,12 @@ export function SectionHub({ section }: { section: DocSection }) {
 
 function HubFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen overflow-x-clip bg-surface docs-canvas">
-      <Header />
-      <main className="relative isolate border-t border-line/70">
-        <div className="docs-ribbon" aria-hidden="true" />
-        {children}
+    <div className="min-h-screen overflow-x-clip">
+      <div className="site-page mx-auto max-w-[1400px] p-2.5"><SiteHeader current="docs" /></div>
+      <main className="relative isolate mx-auto max-w-[1400px] px-2.5">
+        <div className="tile docs-canvas">{children}</div>
       </main>
-      <Footer />
+      <div className="site-page mx-auto max-w-[1400px] px-2.5"><SiteFooter /></div>
     </div>
   )
 }
@@ -194,7 +192,6 @@ function HubHero({
 
   return (
     <section className="relative mx-auto grid max-w-[92rem] gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[minmax(0,0.86fr)_minmax(24rem,0.64fr)] lg:items-end lg:py-20">
-      <SectionRibbon className="opacity-60" />
       <div>
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
           {meta.eyebrow}
