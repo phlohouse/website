@@ -7,34 +7,25 @@ import {
   Scripts,
 } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
+import siteCss from '../site.css?url'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Phlo: Python framework for data lakehouses' },
+      { title: 'phlo: the plug-and-play lakehouse for Python' },
       {
         name: 'description',
         content:
-          'Phlo is a modular Python framework for building reliable lakehouse applications with installable packages for services and integrations.',
+          'Phlo is a plug-and-play lakehouse framework for Python. Install a package and its services, commands and Observatory panels appear.',
       },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.googleapis.com',
-      },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossOrigin: '',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
-      },
+      { rel: 'stylesheet', href: siteCss },
+      { rel: 'icon', href: '/site/phlo-mark.svg', type: 'image/svg+xml' },
+      { rel: 'preload', href: '/fonts/geist-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
     ],
   }),
   component: RootComponent,
@@ -50,7 +41,7 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="ph-d dark">
       <head>
         <HeadContent />
       </head>

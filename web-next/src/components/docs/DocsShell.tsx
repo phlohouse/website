@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { Header } from '../Header'
-import { Footer } from '../Footer'
+import { SiteHeader } from '../site/SiteHeader'
+import { SiteFooter } from '../site/SiteFooter'
 import { RoutedLink } from '../RoutedLink'
 import { docSections, type DocPage, type DocSection } from '../../lib/content'
 import { MdxArticle } from './MdxArticle'
@@ -19,9 +19,10 @@ export function DocsShell({
   const activeSectionTitle = docSections.find((item) => item.id === activeSection)?.title
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-surface docs-canvas">
-      <Header />
-      <main className="relative isolate border-t border-line/70">
+    <div className="min-h-screen overflow-x-clip">
+      <div className="site-page mx-auto max-w-[1400px] p-2.5"><SiteHeader current="docs" /></div>
+      <main className="relative isolate mx-auto max-w-[1400px] px-2.5">
+        <div className="tile docs-canvas">
         <div className="docs-ribbon" aria-hidden="true" />
         <div className="mx-auto grid max-w-[92rem] gap-8 px-6 py-9 sm:px-10 lg:grid-cols-[14.5rem_minmax(0,1fr)_10.5rem] lg:py-12 xl:gap-12">
           <DocsSidebar activeSection={activeSection} activePath={page?.url} />
@@ -85,34 +86,10 @@ export function DocsShell({
             ) : null}
           </aside>
         </div>
-      </main>
-      <Footer />
-    </div>
-  )
-}
-
-export function DocsLanding() {
-  return (
-    <DocsShell>
-      <section className="relative pb-8">
-        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-          Phlo Documentation
         </div>
-        <h1 className="font-display mt-5 max-w-[13ch] text-[3.5rem] font-semibold leading-[0.98] text-ink sm:text-[5.4rem]">
-          Build the lakehouse path, step by step.
-        </h1>
-        <p className="mt-6 max-w-2xl text-[1.05rem] leading-8 text-body">
-          Project setup, package choices, service wiring, operations, and
-          reference material from the Phlo source docs.
-        </p>
-      </section>
-
-      <div className="docs-path-list mt-6">
-        {docSections.map((item, index) => (
-          <SectionPath key={item.id} section={item} index={index} />
-        ))}
-      </div>
-    </DocsShell>
+      </main>
+      <div className="site-page mx-auto max-w-[1400px] px-2.5"><SiteFooter /></div>
+    </div>
   )
 }
 
@@ -201,7 +178,7 @@ function DocFlowMark({ section, page }: { section: string; page: string }) {
       {['project', section, page].map((item, index) => (
         <div
           key={`${item}-${index}`}
-          className="rounded-lg border border-line bg-white/80 px-3 py-2 font-mono text-[11px] text-ink shadow-card"
+          className="rounded-lg border border-line bg-surface-2 px-3 py-2 font-mono text-[11px] text-ink shadow-card"
         >
           {item.toLowerCase()}
         </div>
@@ -218,37 +195,6 @@ function DocFlowMark({ section, page }: { section: string; page: string }) {
             ],
       )}
     </div>
-  )
-}
-
-function SectionPath({ section, index }: { section: DocSection; index: number }) {
-  return (
-    <RoutedLink
-      to={section.url}
-      className="docs-path group"
-    >
-      <span className="docs-path-number">{String(index + 1).padStart(2, '0')}</span>
-      <div className="min-w-0">
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <h2 className="text-2xl font-semibold leading-tight text-ink">
-              {section.title}
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-body">
-              {section.description}
-            </p>
-          </div>
-          <span className="docs-path-arrow">→</span>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {section.pages.slice(0, 5).map((page) => (
-            <span key={page.url} className="docs-chip">
-              {page.title}
-            </span>
-          ))}
-        </div>
-      </div>
-    </RoutedLink>
   )
 }
 
