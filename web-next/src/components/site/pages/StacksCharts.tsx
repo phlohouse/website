@@ -76,7 +76,7 @@ const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0)
 
 type Tip = { x: number; y: number; value: string; label: string; color?: string } | null
 
-export function StacksCharts({ rows }: { rows: Row[] }) {
+export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: number }) {
   const [tip, setTip] = useState<Tip>(null)
   const data = useMemo(() => summarise(rows), [rows])
   if (!rows.length) return null
@@ -98,7 +98,7 @@ export function StacksCharts({ rows }: { rows: Row[] }) {
       <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
         The numbers behind the findings.{' '}
         <span style={{ color: 'var(--muted-foreground)' }}>
-          Every chart counts the {rows.length} organisations in the table. A tool counts once per organisation, whenever its sources name it.
+          Every chart counts the {rows.length} organisations described in detail{listed ? `, leaving out ${listed} customer-list rows` : ''}. A tool counts once per organisation, whenever its sources name it.
         </span>
       </p>
 
