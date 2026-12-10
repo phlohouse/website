@@ -21,6 +21,7 @@ const LINKS = {
     { label: 'Plugin system', href: '/guides/plugin-development' },
     { label: 'Custom packages', href: '/guides/service-packages' },
     { label: 'Observatory extensions', href: '/packages/phlo-observatory' },
+    { label: 'Data stacks around the world', href: '/stacks' },
   ],
 } as const
 

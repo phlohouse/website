@@ -8,6 +8,7 @@ const NAV = [
   { label: 'Docs', href: '/docs' },
   { label: 'Guides', href: '/guides' },
   { label: 'Packages', href: '/packages' },
+  { label: 'Stacks', href: '/stacks' },
   { label: 'GitHub', href: 'https://github.com/phlohouse' },
 ] as const
 
