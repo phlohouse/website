@@ -27,6 +27,7 @@ html,body{margin:0;background:var(--background);color:var(--foreground);font-fam
 .sortb:hover{color:var(--foreground)}
 .info{width:28px;height:28px;border-radius:999px;border:1px solid var(--border-strong);background:var(--sunken);color:var(--link);font:500 12px/1 'Geist Mono',ui-monospace,monospace;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .info:hover{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.orglink{color:var(--foreground);text-decoration:none}.orglink:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}.orglink .ext{font-size:11px;color:var(--faint);margin-left:4px}.chipb{font-family:inherit}.chipb:hover{filter:brightness(1.25);text-decoration:underline;text-underline-offset:2px}.chipb:focus-visible,.evlink:focus-visible,.orglink:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.evlink:hover{filter:brightness(1.2);text-decoration:underline!important}table.st tr.hl td{background:color-mix(in srgb,var(--primary) 12%,transparent)}
 .mx{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
 .mx th,.mx td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-family:'Geist Mono',ui-monospace,monospace}
 .mx th{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;font-weight:500;color:var(--muted-foreground);vertical-align:bottom;font-size:11.5px}
