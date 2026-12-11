@@ -52,7 +52,7 @@ const LAYERS: Array<[string, string[]]> = [
 
 const HEAT_TOOLS = ['Fivetran', 'Airbyte', 'Kafka', 'dbt', 'Spark', 'Airflow', 'Dagster', 'Iceberg', 'Delta Lake', 'Looker', 'Tableau', 'Power BI', 'Hightouch']
 
-const EVIDENCE = ['First-hand', 'Vendor', 'Job ad', 'Press']
+const EVIDENCE = ['First-hand', 'Vendor', 'Job ad', 'Press', 'Social post']
 
 function toolSet(row: Row): Set<string> {
   const out = new Set<string>()
@@ -364,15 +364,15 @@ function summarise(rows: Row[]) {
       undated += 1
       continue
     }
-    const by = yearMap.get(y) ?? [0, 0, 0, 0]
+    const by = yearMap.get(y) ?? EVIDENCE.map(() => 0)
     const e = EVIDENCE.indexOf(r.evidence)
-    by[e < 0 ? 3 : e] += 1
+    by[e < 0 ? EVIDENCE.indexOf('Press') : e] += 1
     yearMap.set(y, by)
   }
   const ys = [...yearMap.keys()]
   const years: Array<{ year: number; by: number[]; total: number }> = []
   for (let y = Math.min(...ys); y <= Math.max(...ys); y += 1) {
-    const by = yearMap.get(y) ?? [0, 0, 0, 0]
+    const by = yearMap.get(y) ?? EVIDENCE.map(() => 0)
     years.push({ year: y, by, total: by.reduce((a, b) => a + b, 0) })
   }
   const yearMax = Math.max(1, ...years.map((y) => y.total))
