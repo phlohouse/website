@@ -107,18 +107,21 @@ export function StacksSignals({ signals }: { signals: Signals }) {
     share ? `color-mix(in srgb, ${SLOT[0]} ${Math.round(12 + (78 * share) / max)}%, var(--card))` : 'transparent'
 
   return (
-    <section className="tile-v" style={{ background: 'var(--background)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
-      <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-        Checked against other sources.{' '}
-        <span style={{ color: 'var(--muted-foreground)' }}>
-          What organisations publish leans towards whoever wrote it. These charts use sources nobody wrote to sell a stack: companies' own job ads, Hacker News hiring posts and the Stack Overflow developer survey.
-        </span>
-      </p>
+    <section id="checks" className="tile-v" style={{ background: 'var(--background)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <span className="eyebrow">04 · Checked against other sources</span>
+        <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
+          Sources nobody wrote to sell a stack.{' '}
+          <span style={{ color: 'var(--muted-foreground)' }}>
+            Case studies favour whoever published them, so these charts use companies' own job ads, Hacker News hiring posts and the Stack Overflow developer survey instead.
+          </span>
+        </p>
+      </div>
 
       <Panel
-        title="Do a company's own job ads name the same tools?"
+        id="s-jobs" title="Do a company's own job ads name the same tools?"
         note={`For companies with data job ads on Greenhouse, Ashby or Lever (checked ${day(signals.checked)}), the share of tools named in their sources that also appear in their current ads. Tools that came from the ads themselves are left out. Tools with at least 8 checks in both groups.`}
-        summary={`Across all tools, ${pct(fh.confirmed, fh.checked)}% of tools named in first-hand sources (${fh.confirmed} of ${fh.checked}) also appear in the company's current ads, against ${pct(vo.confirmed, vo.checked)}% of tools named only in a supplier's case study (${vo.confirmed} of ${vo.checked}). Managed tools such as Fivetran are rarely named in ads, so a missing tool does not prove it is not used, but case studies are often out of date.`}
+        summary={`Across all tools, ${pct(fh.confirmed, fh.checked)}% of tools named in first-hand sources (${fh.confirmed} of ${fh.checked}) also appear in the company's current ads, against ${pct(vo.confirmed, vo.checked)}% of tools named only in a supplier's case study (${vo.confirmed} of ${vo.checked}). Managed tools such as Fivetran are rarely named in ads, so a missing tool does not prove it is unused. Still, tools named only by a supplier are far less often in the company's current hiring.`}
       >
         <Legend items={[['First-hand sources', SLOT[0]], ['Supplier case study only', OTHER]]} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -151,7 +154,7 @@ export function StacksSignals({ signals }: { signals: Signals }) {
       </Panel>
 
       <Panel
-        title={`Tools named in Hacker News hiring posts, ${years[0]} to ${years[years.length - 1]}`}
+        id="s-hn" title={`Tools named in Hacker News hiring posts, ${years[0]} to ${years[years.length - 1]}`}
         note={`Mentions per 1,000 “Who is hiring” posts each year, not counting a vendor's own posts. ${years[years.length - 1]} runs to early December. Startups and US tech firms dominate these posts, and each tool has only tens of mentions a year, so read the direction, not small differences.`}
         summary="Hadoop, Spark and Kafka were the big hiring names in 2018 and have fallen steadily. Snowflake, ClickHouse, dbt, Databricks, DuckDB and Dagster rose in their place. Airflow held roughly level."
       >
@@ -188,7 +191,7 @@ export function StacksSignals({ signals }: { signals: Signals }) {
       </Panel>
 
       <Panel
-        title="Developers using each platform, by employer size"
+        id="s-so-size" title="Developers using each platform, by employer size"
         note="Stack Overflow Developer Survey 2025: share of all respondents at each employer size who used the platform in the past year. Developers, not only data teams."
         summary={`Databricks rises with company size, from ${num(soCell('Databricks', SO_SIZES[0][0])?.pct ?? 0)}% at firms under 20 staff to ${num(soCell('Databricks', SO_SIZES[6][0])?.pct ?? 0)}% at 10,000 or more. Snowflake rises too. DuckDB is used about equally at every size, and ClickHouse leans small.`}
       >
@@ -230,7 +233,7 @@ export function StacksSignals({ signals }: { signals: Signals }) {
       </Panel>
 
       <Panel
-        title="Data engineers using each tool, by year"
+        id="s-so-de" title="Data engineers using each tool, by year"
         note={`Stack Overflow Developer Survey, respondents who call themselves data engineers. The group is small (${deN.map((n, i) => `${n.toLocaleString('en-GB')} in ${deYears[i]}`).join(', ')}), so treat the last year with care. PostgreSQL is shown for scale.`}
         summary={`DuckDB grew fastest, from ${num(de('DuckDB', deYears[0]))}% of data engineers in ${deYears[0]} to ${num(de('DuckDB', deYears[deYears.length - 1]))}% in ${deYears[deYears.length - 1]}. Databricks also grew, while BigQuery stayed level.`}
       >
@@ -264,7 +267,7 @@ export function StacksSignals({ signals }: { signals: Signals }) {
       </Panel>
 
       <Panel
-        title="Recorded moves from one platform to another"
+        id="s-moves" title="Recorded moves from one platform to another"
         note={`${signals.migrations.length} migrations described in the organisations' own sources or their suppliers' stories, grouped by route, with single moves listed together. Each name links to its source.`}
         summary={`Most moves leave Hadoop, Oracle, Teradata, SQL Server or Redshift. Only ${between} go between Snowflake, Databricks and BigQuery, and they go in every direction.`}
       >

@@ -76,7 +76,7 @@ const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0)
 
 type Tip = { x: number; y: number; value: string; label: string; color?: string } | null
 
-export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: number }) {
+export function StacksCharts({ rows, listed = 0, children }: { rows: Row[]; listed?: number; children?: ReactNode }) {
   const [tip, setTip] = useState<Tip>(null)
   const data = useMemo(() => summarise(rows), [rows])
   if (!rows.length) return null
@@ -94,16 +94,19 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
   })
 
   return (
-    <section className="tile-v" style={{ background: 'var(--card)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
-      <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-        The numbers behind the findings.{' '}
-        <span style={{ color: 'var(--muted-foreground)' }}>
-          Every chart counts the {rows.length} organisations described in detail{listed ? `, leaving out ${listed} customer-list and adopter-list rows` : ''}. A tool counts once per organisation, whenever its sources name it.
-        </span>
-      </p>
+    <section id="charts" className="tile-v" style={{ background: 'var(--card)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <span className="eyebrow">03 · What the described stacks show</span>
+        <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
+          The rows, counted.{' '}
+          <span style={{ color: 'var(--muted-foreground)' }}>
+            Every chart counts the {rows.length.toLocaleString('en-GB')} organisations described in detail{listed ? `, not the ${listed.toLocaleString('en-GB')} that are only listed` : ''}. A tool counts once per organisation.
+          </span>
+        </p>
+      </div>
 
       <Panel
-        title="Central platform by company size"
+        id="c-size" title="Central platform by company size"
         summary={data.say.platform}
         note={`Share of organisations in each staff band. ${data.unsized} organisations with no published size are left out.`}
       >
@@ -137,7 +140,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
       </Panel>
 
       <Panel
-        title="Typical stack in each size band"
+        id="c-typical" title="Typical stack in each size band"
         summary={data.say.typical}
         note="The most-named choice in each layer, with the share of that band that names it. Shares are low where few sources describe the layer."
       >
@@ -169,7 +172,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
       </Panel>
 
       <Panel
-        title="How often each tool is named, by company size"
+        id="c-tools-size" title="How often each tool is named, by company size"
         summary={data.say.heat}
         note="Share of organisations in each staff band whose sources name the tool. Darker means more often."
       >
@@ -207,7 +210,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
         </div>
       </Panel>
 
-      <Panel title="Most-named tools in each layer" note="Number of organisations whose sources name the tool." summary={data.say.layers}>
+      <Panel id="c-layers" title="Most-named tools in each layer" note="Number of organisations whose sources name the tool." summary={data.say.layers}>
         <div className="g4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8 }}>
           {data.layers.map((layer) => (
             <div key={layer.name} style={{ background: 'var(--raised)', border: '1px solid var(--border-card)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
@@ -227,7 +230,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
       </Panel>
 
       <Panel
-        title="Year of the source, by kind of evidence"
+        id="c-year" title="Year of the source, by kind of evidence"
         summary={data.say.years}
         note={`Organisations by the year of their newest source. ${data.undated} rows have no date and are left out.`}
       >
@@ -265,6 +268,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
           </span>
         </div>
       ) : null}
+      {children}
     </section>
   )
 }
@@ -298,9 +302,9 @@ function lastIndex(by: number[]) {
   return 0
 }
 
-export function Panel({ title, note, summary, children }: { title: string; note: string; summary?: string; children: ReactNode }) {
+export function Panel({ id, title, note, summary, children }: { id?: string; title: string; note: string; summary?: string; children: ReactNode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div id={id} style={{ display: 'flex', flexDirection: 'column', gap: 14, scrollMarginTop: 16 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <h3 style={{ margin: 0, fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--muted-foreground)', maxWidth: 820 }}>{note}</p>
