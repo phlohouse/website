@@ -10,8 +10,8 @@ type Row = {
 }
 
 // Categorical slots, dark steps, in validated order (adjacent CVD and normal-vision checks pass on #171a1f).
-const SLOT = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23']
-const OTHER = '#56606c'
+export const SLOT = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23']
+export const OTHER = '#56606c'
 
 const PLATFORMS: Array<[string, string]> = [
   ['Snowflake', 'Snowflake'],
@@ -98,7 +98,7 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
       <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
         The numbers behind the findings.{' '}
         <span style={{ color: 'var(--muted-foreground)' }}>
-          Every chart counts the {rows.length} organisations described in detail{listed ? `, leaving out ${listed} customer-list rows` : ''}. A tool counts once per organisation, whenever its sources name it.
+          Every chart counts the {rows.length} organisations described in detail{listed ? `, leaving out ${listed} customer-list and adopter-list rows` : ''}. A tool counts once per organisation, whenever its sources name it.
         </span>
       </p>
 
@@ -269,13 +269,36 @@ export function StacksCharts({ rows, listed = 0 }: { rows: Row[]; listed?: numbe
   )
 }
 
+function typicalSay(t: { layers: string[]; rows: Array<{ band: string; cells: Array<{ name: string; share: number }> }> }) {
+  const col = (layer: string) => t.layers.indexOf(layer)
+  const change = (layer: string) => {
+    const i = col(layer)
+    const first = t.rows[0]?.cells[i]?.name
+    const at = t.rows.findIndex((r) => r.cells[i]?.name !== first)
+    return at < 0 ? null : { from: first, to: t.rows[at].cells[i].name, band: (t.rows[at].band.match(/[\d,]+/) ?? [t.rows[at].band])[0] }
+  }
+  const small = t.rows[0]
+  const parts = [`Smaller organisations describe a bought, assembled stack: ${small.cells[col('Platform')].name}, ${small.cells[col('Ingestion')].name} and ${small.cells[col('Transform')].name}.`]
+  const changes = ([['Transform', 'transform tool'], ['Platform', 'platform']] as const)
+    .map(([layer, word]) => ({ c: change(layer), word }))
+    .filter((x) => x.c)
+  const bands = [...new Set(changes.map((x) => x.c!.band))]
+  for (const band of bands) {
+    const here = changes.filter((x) => x.c!.band === band).map((x) => `${x.c!.to} replaces ${x.c!.from} as the most-named ${x.word}`)
+    parts.push(`From ${band} staff up, ${here.join(' and ')}.`)
+  }
+  const orch = t.rows.map((r) => r.cells[col('Orchestration')].name)
+  if (orch.every((o) => o === orch[0])) parts.push(`${orch[0]} is the most-named orchestrator in every band.`)
+  return parts.join(' ')
+}
+
 function lastIndex(by: number[]) {
   // Segments are drawn in reverse, so the top one is the highest evidence index with a value.
   for (let i = by.length - 1; i >= 0; i -= 1) if (by[i]) return i
   return 0
 }
 
-function Panel({ title, note, summary, children }: { title: string; note: string; summary?: string; children: ReactNode }) {
+export function Panel({ title, note, summary, children }: { title: string; note: string; summary?: string; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -288,7 +311,7 @@ function Panel({ title, note, summary, children }: { title: string; note: string
   )
 }
 
-function Legend({ items }: { items: Array<[string, string]> }) {
+export function Legend({ items }: { items: Array<[string, string]> }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', fontSize: 12.5, color: 'var(--text-3)' }}>
       {items.map(([label, color]) => (
@@ -391,7 +414,7 @@ function summarise(rows: Row[]) {
   const lakeShares = platformBySize.map((b) => pct(b.parts[4].n, b.total))
   const say = {
     platform: `${lead(first).label} is the most common centre for organisations under 500 staff (${pct(lead(first).n, first.total)}%), and ${lead(last).label} for those with 20,000 or more (${pct(lead(last).n, last.total)}%). Organisations that run their own open lake make up ${Math.min(...lakeShares)}% to ${Math.max(...lakeShares)}% of each band.`,
-    typical: `Smaller organisations describe a bought, assembled stack: a warehouse, Fivetran and dbt. From 5,000 staff up, Spark replaces dbt as the most-named transform tool, and at 20,000 or more Databricks replaces Snowflake. Airflow is the most-named orchestrator in every band.`,
+    typical: typicalSay(typical),
     heat: `Fivetran is named by ${fiv[0].share}% of organisations under 500 staff and ${fiv[3].share}% of the largest. Spark goes the other way, from ${spk[0].share}% to ${spk[3].share}%. dbt is named by ${dbt[0].share}% of small organisations and ${dbt[3].share}% of the largest.`,
     layers: `Spark (${named('Spark')}) and dbt (${named('dbt')}) are named more than any tool apart from the platforms themselves. Delta Lake (${named('Delta Lake')}) is named more often than Iceberg (${named('Iceberg')}), and Airflow (${named('Airflow')}) more than every other orchestrator combined.`,
     years: `${recent} of the ${dated} dated organisations (${pct(recent, dated)}%) have a source from 2024 or later, ${firstHandRecent} of them first-hand. Most of this picture is recent.`,
