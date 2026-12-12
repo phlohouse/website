@@ -98,9 +98,9 @@ export function StacksCharts({ rows, listed = 0, children }: { rows: Row[]; list
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <span className="eyebrow">03 · What the described stacks show</span>
         <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-          The rows, counted.{' '}
+          The numbers.{' '}
           <span style={{ color: 'var(--muted-foreground)' }}>
-            Every chart counts the {rows.length.toLocaleString('en-GB')} organisations described in detail{listed ? `, not the ${listed.toLocaleString('en-GB')} that are only listed` : ''}. A tool counts once per organisation.
+            Every chart counts the {rows.length.toLocaleString('en-GB')} organisations described in detail{listed ? `, not the ${listed.toLocaleString('en-GB')} only listed` : ''}. Each tool counts once per organisation.
           </span>
         </p>
       </div>

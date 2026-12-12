@@ -111,9 +111,9 @@ export function StacksSignals({ signals }: { signals: Signals }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <span className="eyebrow">04 · Checked against other sources</span>
         <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-          Sources nobody wrote to sell a stack.{' '}
+          Don't take the case studies' word for it.{' '}
           <span style={{ color: 'var(--muted-foreground)' }}>
-            Case studies favour whoever published them, so these charts use companies' own job ads, Hacker News hiring posts and the Stack Overflow developer survey instead.
+            We checked them against companies' own job ads, Hacker News hiring posts and the Stack Overflow developer survey.
           </span>
         </p>
       </div>
