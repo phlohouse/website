@@ -81,7 +81,7 @@ const hnA = hnLast('Airflow'), hnD = hnLast('Dagster');
 out.push(['Airflow still runs most pipelines', `Airflow is named by ${has('airflow')} organisations, Dagster by ${has('dagster')} and Prefect by ${has('prefect')}. Dagster is closest among startups: ${hnA && hnD ? `in ${hnA.year} Hacker News job posts it was named ${hnD.n} times to Airflow's ${hnA.n}.` : 'it shows up mostly at small companies.'}`]);
 const h = (tool) => [hnFirst(tool), hnLast(tool)];
 const [h0, h1] = h('Hadoop/HDFS'), [s0, s1] = h('Snowflake'), [c0, c1] = h('ClickHouse'), [p0, p1] = h('Spark');
-if (h0 && s1) out.push(['Hiring moved from Hadoop to cloud warehouses', `Per 1,000 Hacker News job posts, Hadoop fell from ${fmt(h0.per1000)} in ${h0.year} to ${fmt(h1.per1000)} in ${h1.year} and Spark from ${fmt(p0.per1000)} to ${fmt(p1.per1000)}. Snowflake rose from ${fmt(s0.per1000)} to ${fmt(s1.per1000)} and ClickHouse from ${fmt(c0.per1000)} to ${fmt(c1.per1000)}.`]);
+if ([h0, h1, s0, s1, c0, c1, p0, p1].every(Boolean)) out.push(['Hiring moved from Hadoop to cloud warehouses', `Per 1,000 Hacker News job posts, Hadoop fell from ${fmt(h0.per1000)} in ${h0.year} to ${fmt(h1.per1000)} in ${h1.year} and Spark from ${fmt(p0.per1000)} to ${fmt(p1.per1000)}. Snowflake rose from ${fmt(s0.per1000)} to ${fmt(s1.per1000)} and ClickHouse from ${fmt(c0.per1000)} to ${fmt(c1.per1000)}.`]);
 const moves = S.migrations || [];
 if (moves.length) {
 const legacy = moves.filter((m) => /hadoop|oracle|teradata|sql server|redshift|legacy|self-run|s3 lake|data lake|glue/i.test(m.from)).length;

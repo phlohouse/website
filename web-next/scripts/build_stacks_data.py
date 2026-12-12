@@ -147,11 +147,6 @@ def main(db_path: str) -> None:
     tools = defaultdict(list)
     for cid, tool in q("select distinct company_id, tool from current_tools order by tool"):
         tools[cid].append(TOOL.get(tool, tool))
-    confirmed = defaultdict(list)
-    for cid, tool in q(
-        "select distinct company_id, tool from company_tools where status = 'current' and job_ad_confirmed order by tool"
-    ):
-        confirmed[cid].append(tool)
     # Tools a company's own current ads name, whatever the row's other sources say.
     # Only data-stack tools: general engineering tools (Kubernetes, Slack...) are left out.
     not_stack = {"Kubernetes", "Docker", "Azure", "Salesforce", "Datadog", "Slack", "Google Sheets", "Microsoft Teams",
@@ -184,7 +179,7 @@ def main(db_path: str) -> None:
             title = (st or "Source").capitalize()
         links[cid].append([url, title, kind])
     for cid, project, url in q(
-        "select distinct company_id, project, list_url from oss_adopters where company_id is not null and list_url like 'http%'"
+        "select distinct company_id, project, list_url from oss_adopters where company_id is not null and list_url like 'http%' order by company_id, project, list_url"
     ):
         if not any(l[0] == url for l in links[cid]):
             links[cid].append([url, f"{project} adopters list", "Adopter list"])
@@ -280,26 +275,26 @@ def main(db_path: str) -> None:
                 "dbt", "Airflow", "Dagster", "DuckDB/MotherDuck", "Iceberg", "Fivetran", "Temporal"]
     hn = defaultdict(list)
     for year, tool, mentions, postings, per in q(
-        "select year, tool, mentions, postings, per_1000_postings from tool_trends order by year"
+        "select year, tool, mentions, postings, per_1000_postings from tool_trends order by year, tool"
     ):
         if tool in hn_tools and "2018" <= year <= "2026":
             hn[tool].append({"year": int(year), "n": mentions, "per1000": per})
-    postings = {int(y): n for y, n in q("select substr(month, 1, 4), count(*) from hn_postings where counted group by 1") if "2018" <= y <= "2026"}
+    postings = {int(y): n for y, n in q("select substr(month, 1, 4), count(*) from hn_postings where counted group by 1 order by 1") if "2018" <= y <= "2026"}
 
     so_size = [
         {"tool": t, "size": s, "pct": p, "n": n}
         for t, s, p, n in q(
             """select tool, segment, used_pct, answered_n from so_tool_usage_segments
-               where segment_type = 'org_size' and year = 2025
-                 and tool in ('Databricks', 'Snowflake', 'BigQuery', 'DuckDB', 'ClickHouse')"""
+               where segment_type = 'org_size' and year = 2025 and category = 'database'
+                 and tool in ('Databricks', 'Snowflake', 'BigQuery', 'DuckDB', 'ClickHouse') order by tool, segment"""
         )
     ]
     so_de = [
         {"tool": t, "year": y, "pct": p, "n": n}
         for t, y, p, n in q(
             """select tool, year, used_pct, answered_n from so_tool_usage_segments
-               where segment_type = 'role' and year >= 2023
-                 and tool in ('Databricks', 'Snowflake', 'BigQuery', 'DuckDB', 'ClickHouse', 'PostgreSQL') order by year"""
+               where segment_type = 'role' and year >= 2023 and category = 'database'
+                 and tool in ('Databricks', 'Snowflake', 'BigQuery', 'DuckDB', 'ClickHouse', 'PostgreSQL') order by year, tool"""
         )
     ]
     moves = [
@@ -313,7 +308,7 @@ def main(db_path: str) -> None:
         for s, p, y, n, m, t, v, u in q(
             """select survey, publisher, edition_year, n_respondents, metric, tool, value, source_url from survey_figures
                where (survey = 'State of Analytics Engineering' and edition_year = 2026 and tool = 'Iceberg')
-                  or metric in ('no orchestrator', 'no orchestration')"""
+                  or metric in ('no orchestrator', 'no orchestration') order by survey, edition_year, metric, tool"""
         )
     ]
     SIGNALS.write_text(json.dumps({
