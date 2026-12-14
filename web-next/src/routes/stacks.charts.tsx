@@ -4,11 +4,11 @@ import { StacksBoard } from '../components/site/pages/Stacks'
 export const Route = createFileRoute('/stacks/charts')({
   head: () => ({
     meta: [
-      { title: 'What the data stacks show | phlo' },
+      { title: 'Data stacks research | phlo' },
       {
         name: 'description',
         content:
-          'Central platforms by company size, typical stacks, the most-named tools in each layer, and patterns by region and sector.',
+          'Data stacks research.',
       },
     ],
   }),
