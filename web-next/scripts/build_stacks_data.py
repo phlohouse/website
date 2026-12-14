@@ -157,6 +157,35 @@ HOST_TOOLS = {
 }
 # Organisers that do not sell a data platform themselves.
 INDEPENDENT = {"Big Data LDN", "Data Council", "PyData", "Open Source Data Summit", "Netflix"}
+REASON = {
+    "maintenance burden": "Less upkeep", "developer experience": "Easier to work with", "governance": "Governance and access",
+    "cost": "Cost", "scale": "Scale", "performance": "Speed", "real-time": "Fresher data", "open source / lock-in": "Openness, less lock-in",
+}
+# Ideas whose share of talks is tracked by year. Word matching on the transcripts.
+TERMS = {
+    "AI agents": r"\bagent(s|ic)?\b",
+    "LLMs and generative AI": r"\b(llms?|large language models?|gen ?ai|generative ai|chatgpt|gpt-?4)\b",
+    "Semantic layer": r"semantic (layer|model)",
+    "Data mesh": r"data mesh",
+    "Data contracts": r"data contracts?",
+    "Iceberg": r"\biceberg\b",
+    "Lakehouse": r"lake ?house",
+    "Real-time and streaming": r"real[- ]time|streaming",
+    "Unstructured data": r"unstructured",
+    "Vendor lock-in": r"lock-?in",
+    "Governance": r"governance",
+    "Data quality": r"data quality",
+    "Cost": r"\b(cost|costs|expensive)\b",
+}
+TALK_TOOLS = {
+    "Databricks": r"data ?bricks", "Snowflake": r"snowflake", "BigQuery": r"big ?query", "dbt": r"\bdbt\b",
+    "Iceberg": r"\biceberg\b", "Delta Lake": r"delta (lake|table)", "Spark": r"\bspark\b", "Kafka": r"\bkafka\b",
+    "Airflow": r"\bairflow\b", "DuckDB": r"duck ?db", "Trino": r"\b(trino|presto)\b", "ClickHouse": r"click ?house",
+    "Dagster": r"\bdagster\b", "Fivetran": r"five ?tran",
+}
+PYPI = ["apache-airflow", "dagster", "prefect", "dbt-core", "sqlmesh", "duckdb", "polars", "pyspark", "pyiceberg", "deltalake",
+        "snowflake-connector-python", "databricks-sql-connector", "google-cloud-bigquery", "clickhouse-connect", "trino", "dlt",
+        "airbyte", "great-expectations", "confluent-kafka", "mlflow"]
 # Problem categories as the page names them.
 PROBLEM = {
     "cost": "Cost", "scaling": "Scale", "governance and access": "Governance and access",
@@ -246,8 +275,86 @@ def build_talk_signals(q) -> dict:
            qualify row_number() over (partition by category order by count(*) desc, 2) <= 4 order by 1, count(*) desc"""
     ):
         words[PROBLEM.get(cat, cat)].append(kw)
+    # Why speakers say they moved: the reason categories on the same moves as above.
+    reasons = defaultdict(set)
+    for company, to, cats in q(
+        """select company, to_tool, reason_categories from transcript_migrations
+           where speaker_kind = 'end user' and first_person and company is not null and to_tool is not null"""
+    ):
+        if (company, to) in not_moves:
+            continue
+        for r in cats or []:
+            reasons[r].add(company)
+    reason_list = sorted(({"reason": REASON.get(r, r), "n": len(cs)} for r, cs in reasons.items()), key=lambda d: (-d["n"], d["reason"]))
+    movers = len({c for (t, c) in pairs})
+
+    # Words and tools in the transcripts, by year and by host.
+    q("""create or replace temp table _tx as
+         select t.video_id, t.year, t.host, t.conference, lower(x.text) as tx
+         from _talk t join yt_transcripts x using (video_id) where t.transcribed""")
+    def share_sel(patterns):
+        return ", ".join(f"count(*) filter (where regexp_matches(tx, '{p}'))" for p in patterns.values())
+    series = {"dbt Labs": "host = 'dbt Labs'", "Databricks": "host in ('Databricks', 'Delta Lake')", "All conferences": "true"}
+    terms = []
+    for name, where in series.items():
+        for row in q(f"select year, count(*), {share_sel(TERMS)} from _tx where {where} group by 1 order by 1"):
+            yr, n, *hits = row
+            terms.append({"series": name, "year": yr, "n": n, "pct": {k: round(100 * h / n, 1) for k, h in zip(TERMS, hits)}})
+    host_rows = []
+    for row in q(f"""select case when host = 'Delta Lake' then 'Databricks' else host end as h, count(*), {share_sel(TALK_TOOLS)}
+                     from _tx group by 1 having count(*) >= 30 order by 2 desc"""):
+        h, n, *hits = row
+        host_rows.append({"host": h, "n": n, "independent": h in INDEPENDENT, "pct": {k: round(100 * x / n) for k, x in zip(TALK_TOOLS, hits)}})
+    # Talk share of each tool at events not run by its own maker, to compare with how many stacks name it.
+    outside = []
+    for tool, pat in TALK_TOOLS.items():
+        own = [h for h, ts in HOST_TOOLS.items() if tool in ts or (tool == "Trino" and "Trino/Presto/Starburst" in ts) or (tool == "DuckDB" and "DuckDB/MotherDuck" in ts)]
+        excl = ", ".join(f"'{h}'" for h in own) or "''"
+        n, hit = q(f"select count(*), count(*) filter (where regexp_matches(tx, '{pat}')) from _tx where host not in ({excl})")[0]
+        outside.append({"tool": tool, "n": n, "talks": hit, "excluded": own})
+
     return {"totals": totals, "conferences": conferences, "moves": moves, "leaving": leaving,
-            "problems": problems, "problemWords": words}
+            "problems": problems, "problemWords": words, "reasons": reason_list, "movers": movers,
+            "terms": terms, "termOrder": list(TERMS), "hosts": host_rows, "toolOrder": list(TALK_TOOLS), "outside": outside}
+
+
+def build_more_signals(q) -> dict:
+    """PyPI downloads, other surveys and GitHub issue themes."""
+    pypi = defaultdict(list)
+    for pkg, yr, n in q(
+        f"""select package, window_ending_nov, downloads from pypi_trailing_12m
+            where package in ({', '.join(f"'{p}'" for p in PYPI)}) and window_ending_nov >= 2020 order by 1, 2"""
+    ):
+        pypi[pkg].append({"year": yr, "n": n})
+    surveys = [
+        {"survey": s, "publisher": p, "year": y, "n": n, "population": pop, "metric": m, "tool": t, "value": v, "url": u}
+        for s, p, y, n, pop, m, t, v, u in q(
+            """select survey, publisher, edition_year, n_respondents, population, metric, tool, value, source_url from survey_figures
+               where unit = 'pct' and (metric in ('orchestrator used', 'no orchestrator', 'no orchestration', 'data warehouse used', 'lakehouse used',
+                      'no lakehouse', 'architecture: warehouse', 'architecture: lakehouse', 'architecture: hybrid', 'data platform used',
+                      'Iceberg in production', 'ETL tool used')) order by survey, edition_year desc, metric, value desc"""
+        )
+    ]
+    gh = [
+        {"project": p, "theme": t, "issues": i}
+        for p, t, i in q(
+            """select project, theme, issues from gh_theme_counts
+               where project <> 'phlo' and kind = 'feature request' order by project, theme"""
+        )
+    ]
+    gh_tot = {p: n for p, n in q("select project, count(*) from gh_issues where project <> 'phlo' and kind = 'feature request' group by 1")}
+    top = [
+        {"project": p, "title": t, "votes": v, "url": u, "year": y}
+        for p, t, v, u, y in q(
+            """select project, title, plus1, url, y from (
+                 select project, title, plus1, url, year(created_at) y,
+                        row_number() over (partition by project order by plus1 desc) rn
+                 from gh_unmet_requests where project <> 'phlo' and url like 'https://github.com/%')
+               where rn <= 2 and plus1 >= 5 order by plus1 desc"""
+        )
+    ]
+    return {"pypi": pypi, "surveys": surveys, "ghThemes": gh, "ghTotals": gh_tot, "ghTop": top}
+
 
 
 def main(db_path: str) -> None:
@@ -446,6 +553,7 @@ def main(db_path: str) -> None:
         )
     ]
     talk_signals = build_talk_signals(q)
+    more = build_more_signals(q)
 
     SIGNALS.write_text(json.dumps({
         "checked": CHECKED,
@@ -458,6 +566,7 @@ def main(db_path: str) -> None:
         "migrations": moves,
         "surveys": survey,
         "talks": talk_signals,
+        **more,
     }, ensure_ascii=False))
     print(f"{len(rows)} new rows ({sum(1 for r in rows if r.get('list'))} adopter-list names), "
           f"{len(enrich)} existing rows with job-ad tools, {len(moves)} migrations, "
