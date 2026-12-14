@@ -72,7 +72,7 @@ export function StacksTalks({ talks }: { talks: Talks }) {
   return (
     <section id="talks" className="tile-v" style={{ background: 'var(--card)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <span className="eyebrow">05 · Conference talks</span>
+        <span className="eyebrow">04 · Conference talks</span>
         <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
           {T.talks.toLocaleString('en-GB')} talks, in the speakers' own words.{' '}
           <span style={{ color: 'var(--muted-foreground)' }}>

@@ -109,7 +109,7 @@ export function StacksSignals({ signals }: { signals: Signals }) {
   return (
     <section id="checks" className="tile-v" style={{ background: 'var(--background)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <span className="eyebrow">04 · Checked against other sources</span>
+        <span className="eyebrow">03 · Checked against other sources</span>
         <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
           Don't take the case studies' word for it.{' '}
           <span style={{ color: 'var(--muted-foreground)' }}>

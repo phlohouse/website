@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { StacksBoard } from '../components/site/pages/Stacks'
 
-export const Route = createFileRoute('/stacks')({
+export const Route = createFileRoute('/stacks/')({
   head: () => ({
     meta: [
       { title: 'Data stacks around the world | phlo' },
@@ -14,7 +14,7 @@ export const Route = createFileRoute('/stacks')({
   }),
   component: () => (
     <div className="site-page">
-      <StacksBoard dark />
+      <StacksBoard dark view="overview" />
     </div>
   ),
 })
