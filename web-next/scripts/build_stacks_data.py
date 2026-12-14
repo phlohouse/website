@@ -5,10 +5,13 @@ hand-researched rows in src/data/stacks.json, and writes:
 
   src/data/stacks-extra.json    organisations the hand-researched rows do not cover,
                                 plus, for covered rows, the tools their own current
-                                job ads name
+                                job ads name and what their own staff said in
+                                conference talks
   src/data/stacks-signals.json  independent signals: the job-ad check, Hacker News
                                 hiring trends, Stack Overflow use by company size and
-                                year, and recorded migrations
+                                year, recorded migrations, and what conference talk
+                                transcripts show (which events they come from, the
+                                moves speakers describe, the problems they raise)
 
 stacks.json is never changed, so the script can be re-run on a newer database.
 
@@ -61,6 +64,7 @@ SECTOR = {
 }
 AUNZ = {"AU", "NZ"}
 # Tool names as the hand-researched rows spell them.
+CHECKED = "2026-12-12"  # when the job ads were last checked
 TOOL = {"DuckDB/MotherDuck": "DuckDB", "Trino/Presto/Starburst": "Trino", "Hadoop/HDFS": "Hadoop"}
 
 
@@ -135,6 +139,117 @@ def link_kind(source_type: str) -> str:
     return "Source"
 
 
+# Who runs each conference's video channel, as the playlists name it, and the products each
+# host sells or stewards. A move "to Databricks" told at Databricks' own summit counts as
+# told on the destination's own stage.
+HOST_TOOLS = {
+    "Databricks": {"Databricks", "Unity Catalog", "Delta Lake", "MLflow"},
+    "Delta Lake": {"Databricks", "Unity Catalog", "Delta Lake", "MLflow"},
+    "dbt Labs": {"dbt"},
+    "Snowflake": {"Snowflake"},
+    "Confluent": {"Kafka"},
+    "Apache Iceberg": {"Iceberg"},
+    "Trino": {"Trino/Presto/Starburst"},
+    "Apache Airflow": {"Airflow"},
+    "Flink Forward": {"Flink"},
+    "MotherDuck": {"DuckDB/MotherDuck"},
+    "Dremio": {"Dremio"},
+}
+# Organisers that do not sell a data platform themselves.
+INDEPENDENT = {"Big Data LDN", "Data Council", "PyData", "Open Source Data Summit", "Netflix"}
+# Problem categories as the page names them.
+PROBLEM = {
+    "cost": "Cost", "scaling": "Scale", "governance and access": "Governance and access",
+    "performance": "Performance", "tool sprawl and silos": "Tool sprawl and silos",
+    "observability": "Monitoring and debugging", "complexity and onboarding": "Complexity and onboarding",
+    "data freshness": "Freshness", "maintenance and ops burden": "Upkeep and upgrades",
+    "lineage": "Lineage", "orchestration": "Orchestration", "data quality": "Data quality",
+    "testing": "Testing", "backfills": "Backfills and reruns", "schema changes": "Schema changes",
+    "local dev": "Local development",
+}
+
+
+def build_talk_signals(q) -> dict:
+    """What 3,000 conference talk transcripts add: where the talks come from, the moves
+    speakers from user organisations describe, and the problems they raise."""
+    # One kind and one host per talk. A talk counts as an end user's when the agenda, title
+    # or description names a speaker from a user organisation.
+    q("""create or replace temp view _talk as
+         select v.video_id, v.title, v.conference, v.year::int as year, p.organiser as host,
+                coalesce(k.kind, 'unknown') as kind, t.video_id is not null as transcribed
+         from yt_videos v
+         join (select playlist_id, any_value(organiser) as organiser from yt_playlists group by 1) p using (playlist_id)
+         left join (select video_id,
+                           case when bool_or(speaker_kind = 'end user') then 'end user'
+                                when bool_or(speaker_kind = 'vendor or organiser') then 'vendor' else 'unknown' end as kind
+                    from transcript_video_company group by 1) k using (video_id)
+         left join (select distinct video_id from yt_transcripts) t using (video_id)""")
+    conferences = [
+        {"conference": c, "host": h, "talks": n, "user": u, "independent": h in INDEPENDENT}
+        for c, h, n, u in q(
+            """select conference, mode(host), count(*) filter (where transcribed),
+                      count(*) filter (where transcribed and kind = 'end user')
+               from _talk group by conference order by 3 desc, 1"""
+        )
+    ]
+    totals = dict(zip(("talks", "user", "vendor", "first", "last"), q(
+        """select count(*) filter (where transcribed), count(*) filter (where transcribed and kind = 'end user'),
+                  count(*) filter (where transcribed and kind = 'vendor'), min(year), max(year) from _talk"""
+    )[0]))
+
+    # Moves a user organisation's own speaker describes in the first person. The extraction is
+    # pattern-based; these were read and are not moves (a plan, a data flow, a product name).
+    not_moves = {("Quantum Capital Group", "Databricks"), ("Slack", "Hive"), ("Grainger", "Databricks"),
+                 ("Cisco Talos", "Kafka"), ("Green Mountain Data Solutions", "Snowflake"), ("ML Teams", "Snowflake"),
+                 ("Afresh Technologies", "dbt"), ("Ecolab", "dbt")}
+    pairs = defaultdict(list)
+    for to, company, frm, url, host, conf, yr in q(
+        """select m.to_tool, m.company, m.from_tool, m.url, t.host, t.conference, t.year
+           from transcript_migrations m join _talk t using (video_id)
+           where m.speaker_kind = 'end user' and m.first_person and m.company is not null and m.to_tool is not null
+           order by m.to_tool, m.company, m.from_tool nulls last, t.year, m.url"""
+    ):
+        if (company, to) in not_moves:
+            continue
+        pairs[(to, company)].append({"from": frm, "url": url, "host": host, "conf": f"{conf} {yr}"})
+    dest = defaultdict(lambda: {"orgs": []})
+    for (to, company), items in pairs.items():
+        own = all(to in HOST_TOOLS.get(i["host"], set()) for i in items)
+        frm = next((i["from"] for i in items if i["from"]), None)
+        first = items[0]
+        dest[TOOL.get(to, to)]["orgs"].append(
+            {"company": company, "from": TOOL.get(frm, frm) if frm else None, "url": first["url"], "conf": first["conf"], "own": own}
+        )
+    moves = sorted(
+        ({"to": to, **d, "n": len(d["orgs"]), "own": sum(o["own"] for o in d["orgs"])} for to, d in dest.items()),
+        key=lambda d: (-d["n"], d["to"]),
+    )
+    left = defaultdict(set)
+    for (to, company), items in pairs.items():
+        for i in items:
+            if i["from"] and i["from"] != to:
+                left[TOOL.get(i["from"], i["from"])].add(company)
+    leaving = sorted(({"tool": t, "n": len(cs), "orgs": sorted(cs)} for t, cs in left.items()), key=lambda d: (-d["n"], d["tool"]))
+
+    # Problem words in talks, as a share of transcribed talks of each kind.
+    problems = []
+    for cat, kind, n, of in q(
+        """select p.category, t.kind, count(distinct p.video_id),
+                  (select count(*) from _talk x where x.transcribed and x.kind = t.kind)
+           from transcript_pain_points p join _talk t using (video_id)
+           where t.kind in ('end user', 'vendor') group by 1, 2 order by 1, 2"""
+    ):
+        problems.append({"category": PROBLEM.get(cat, cat), "kind": kind, "talks": n, "of": of})
+    words = defaultdict(list)
+    for cat, kw in q(
+        """select category, lower(keyword) from transcript_pain_points group by 1, 2
+           qualify row_number() over (partition by category order by count(*) desc, 2) <= 4 order by 1, count(*) desc"""
+    ):
+        words[PROBLEM.get(cat, cat)].append(kw)
+    return {"totals": totals, "conferences": conferences, "moves": moves, "leaving": leaving,
+            "problems": problems, "problemWords": words}
+
+
 def main(db_path: str) -> None:
     con = duckdb.connect(db_path, read_only=True)
     base = json.loads(BASE.read_text())
@@ -184,13 +299,28 @@ def main(db_path: str) -> None:
         if not any(l[0] == url for l in links[cid]):
             links[cid].append([url, f"{project} adopters list", "Adopter list"])
 
+    # What an organisation's own staff said on stage: "we use X" statements from conference
+    # talk transcripts, one per tool, strongest first.
+    talk_tools = {"Kubernetes", "Excel", "cron", "stored procedures", "MySQL", "Postgres", "Oracle", "SQL Server"}
+    talks = defaultdict(list)
+    for cid, tool, quote, url, title, conf, yr in q(
+        """select u.company_id, u.tool, u.quote, u.url, v.title, v.conference, v.year
+           from transcript_usage_statements u join yt_videos v using (video_id)
+           where u.company_id is not null and u.url like 'https://www.youtube.com/%'
+           qualify row_number() over (partition by u.company_id, u.tool order by u.n_tight desc, u.n desc, u.url) = 1
+           order by u.company_id, u.n_tight desc, u.n desc, u.tool"""
+    ):
+        if tool in talk_tools or len(talks[cid]) >= 4:
+            continue
+        talks[cid].append([TOOL.get(tool, tool), re.sub(r"\s+", " ", quote).strip()[:260], url, f"{title} ({conf} {yr})"])
+
     years = {}
     for cid, d in q("select company_id, max(published_date) from evidence where published_date is not null group by 1"):
         m = re.match(r"(20\d\d)", d or "")
         if m:
             years[cid] = int(m.group(1))
 
-    rows, enrich = [], {}
+    rows, enrich, said = [], {}, {}
     cols = [
         "company_id", "company", "website", "industry_clean", "industry_group", "region", "hq_country",
         "size_band", "primary_platform", "warehouse_lakehouse", "table_format", "storage", "ingestion_elt",
@@ -206,6 +336,8 @@ def main(db_path: str) -> None:
         if match:
             if in_ads.get(cid):
                 enrich[match] = in_ads[cid]
+            if talks.get(cid):
+                said[match] = talks[cid]
             continue
         site = c["website"] or ""
         if site and not site.startswith("http"):
@@ -250,9 +382,11 @@ def main(db_path: str) -> None:
             row["list"] = True
         if in_ads.get(cid):
             row["jobAds"] = in_ads[cid]
+        if talks.get(cid):
+            row["talks"] = talks[cid]
         rows.append(row)
 
-    EXTRA.write_text(json.dumps({"checked": "2026-12-12", "rows": rows, "jobAds": enrich}, ensure_ascii=False))
+    EXTRA.write_text(json.dumps({"checked": CHECKED, "rows": rows, "jobAds": enrich, "talks": said}, ensure_ascii=False))
 
     # --- Independent signals ---------------------------------------------------------------
     check_tools = ["Snowflake", "BigQuery", "Databricks", "dbt", "Airflow", "Spark", "Kafka", "Looker", "Tableau", "Fivetran"]
@@ -311,8 +445,10 @@ def main(db_path: str) -> None:
                   or metric in ('no orchestrator', 'no orchestration') order by survey, edition_year, metric, tool"""
         )
     ]
+    talk_signals = build_talk_signals(q)
+
     SIGNALS.write_text(json.dumps({
-        "checked": "2026-12-12",
+        "checked": CHECKED,
         "jobCheck": job_check,
         "jobCheckTotals": totals,
         "hn": hn,
@@ -321,9 +457,11 @@ def main(db_path: str) -> None:
         "soDataEngineers": so_de,
         "migrations": moves,
         "surveys": survey,
+        "talks": talk_signals,
     }, ensure_ascii=False))
     print(f"{len(rows)} new rows ({sum(1 for r in rows if r.get('list'))} adopter-list names), "
-          f"{len(enrich)} existing rows with job-ad tools, {len(moves)} migrations")
+          f"{len(enrich)} existing rows with job-ad tools, {len(moves)} migrations, "
+          f"{len(said) + sum(1 for r in rows if r.get('talks'))} organisations quoted from talks")
 
 
 if __name__ == "__main__":

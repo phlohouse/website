@@ -96,7 +96,7 @@ export function StacksCharts({ rows, listed = 0, children }: { rows: Row[]; list
   return (
     <section id="charts" className="tile-v" style={{ background: 'var(--card)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <span className="eyebrow">03 · What the described stacks show</span>
+        <span className="eyebrow">02 · What the described stacks show</span>
         <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
           The numbers.{' '}
           <span style={{ color: 'var(--muted-foreground)' }}>
@@ -304,7 +304,7 @@ function lastIndex(by: number[]) {
 
 export function Panel({ id, title, note, summary, children }: { id?: string; title: string; note: string; summary?: string; children: ReactNode }) {
   return (
-    <div id={id} style={{ display: 'flex', flexDirection: 'column', gap: 14, scrollMarginTop: 16 }}>
+    <div id={id} style={{ display: 'flex', flexDirection: 'column', gap: 14, scrollMarginTop: 84 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <h3 style={{ margin: 0, fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--muted-foreground)', maxWidth: 820 }}>{note}</p>
