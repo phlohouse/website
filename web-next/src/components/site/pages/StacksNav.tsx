@@ -1,21 +1,23 @@
 import { RoutedLink } from '../../RoutedLink'
 
-export type StacksView = 'overview' | 'table' | 'platforms' | 'tools' | 'change' | 'method'
+export type StacksView = 'overview' | 'table' | 'platforms' | 'tools' | 'ideas' | 'change' | 'method'
 
 export const STACKS_SECTIONS: Array<{ id: StacksView; n: string; label: string; short: string; to: string; blurb: string }> = [
   { id: 'overview', n: '', label: 'Overview', short: 'Overview', to: '/stacks/', blurb: '' },
   { id: 'table', n: '01', label: 'The table', short: 'Table', to: '/stacks/table/', blurb: 'Every organisation, its stack and its sources. Search, filter, sort and open any row.' },
   { id: 'platforms', n: '02', label: 'Platforms', short: 'Platforms', to: '/stacks/platforms/', blurb: 'The central platform by company size, region and sector, checked against the Stack Overflow survey.' },
-  { id: 'tools', n: '03', label: 'Tools and trends', short: 'Tools', to: '/stacks/tools/', blurb: 'The tools in each layer, the typical stack at each size, and how hiring and developer use have moved.' },
-  { id: 'change', n: '04', label: 'Why teams change', short: 'Change', to: '/stacks/change/', blurb: 'Recorded migrations, the moves speakers describe in talks, and the problems they raise.' },
-  { id: 'method', n: '05', label: 'Sources and method', short: 'Method', to: '/stacks/method/', blurb: 'What counts as evidence, the job-ad check, who hosts the talks and how recent the sources are.' },
+  { id: 'tools', n: '03', label: 'Tools and trends', short: 'Tools', to: '/stacks/tools/', blurb: 'The tools in each layer, the typical stack at each size, and how hiring, downloads and developer use have moved.' },
+  { id: 'ideas', n: '04', label: 'What gets talked about', short: 'Talk', to: '/stacks/ideas/', blurb: 'Ideas rising and fading in conference talks, which tools each host talks about, and talk against use.' },
+  { id: 'change', n: '05', label: 'Why teams change', short: 'Change', to: '/stacks/change/', blurb: 'Recorded migrations, the moves speakers describe, why they say they moved and what users ask for.' },
+  { id: 'method', n: '06', label: 'Sources and method', short: 'Method', to: '/stacks/method/', blurb: 'What counts as evidence, the job-ad check, who hosts the talks and how recent the sources are.' },
 ]
 
 // Which page holds each chart, so finding links and old single-page anchors land in the right place.
 const PANEL_PAGE: Record<string, StacksView> = {
   'c-size': 'platforms', 's-so-size': 'platforms', 'c-region': 'platforms', 'c-sector': 'platforms',
   'c-layers': 'tools', 'c-typical': 'tools', 'c-tools-size': 'tools', 's-hn': 'tools', 's-so-de': 'tools',
-  'c-moves': 'change', 's-moves': 'change', 't-moves': 'change', 't-problems': 'change',
+  's-pypi': 'tools', 's-surveys': 'tools', 'i-terms': 'ideas', 'i-hosts': 'ideas', 'i-outside': 'ideas',
+  'c-moves': 'change', 's-moves': 'change', 't-moves': 'change', 't-problems': 'change', 'c-reasons': 'change', 'c-github': 'change',
   's-jobs': 'method', 't-hosts': 'method', 'c-year': 'method',
   stacks: 'table', charts: 'platforms', checks: 'method', talks: 'change', method: 'method',
 }
@@ -79,7 +81,7 @@ export function StacksSections({ stats }: { stats: Partial<Record<StacksView, st
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <span className="eyebrow">Explore the research</span>
         <p className="big" style={{ margin: 0, fontSize: 30, lineHeight: 1.28, letterSpacing: '-0.02em', }}>
-          Five sections. <span style={{ color: 'var(--muted-foreground)' }}>Start with the table, or go straight to the evidence behind a finding.</span>
+          Six sections. <span style={{ color: 'var(--muted-foreground)' }}>Start with the table, or go straight to the evidence behind a finding.</span>
         </p>
       </div>
       <div className="g3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
