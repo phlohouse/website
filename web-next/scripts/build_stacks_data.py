@@ -357,6 +357,81 @@ def build_more_signals(q) -> dict:
 
 
 
+DEEP_TOOLS = ["Snowflake", "Databricks", "BigQuery", "DuckDB", "ClickHouse", "Redshift"]
+REDDIT_TOOLS = ["Databricks", "Snowflake", "dbt", "Spark", "Airflow", "Iceberg", "DuckDB/MotherDuck", "Kafka",
+                "BigQuery", "Redshift", "ClickHouse", "Dagster", "Fivetran", "Polars", "SQLMesh"]
+AI_ADS = r"\b(llm|llms|genai|generative ai|ai agents?|agentic|rag)\b"
+
+
+def build_deep_signals(q) -> dict:
+    """Tool families, job ads by role, developer verdicts, countries, forum trends, complaints by year."""
+    fh = """select distinct t.company_id, t.tool from current_tools t join page_companies p using (company_id)
+            where p.evidence_class in ('first-hand', 'first-hand and vendor')"""
+    (fh_n,) = q(f"select count(distinct company_id) from ({fh})")[0]
+    pair_sql = f"""with fh as ({fh}), tn as (select tool, count(*) n from fh group by 1),
+        p as (select a.tool ta, b.tool tb, count(*) both_n from fh a join fh b on a.company_id = b.company_id and a.tool < b.tool group by 1, 2)
+        select na.tool, nb.tool, coalesce(both_n, 0), na.n, nb.n, coalesce(both_n, 0) * {fh_n}.0 / (na.n * nb.n)
+        from tn na join tn nb on na.tool < nb.tool left join p on p.ta = na.tool and p.tb = nb.tool"""
+    pairs = [
+        {"a": a, "b": b, "both": n, "na": na, "nb": nb, "lift": round(l, 2)}
+        for a, b, n, na, nb, l in q(pair_sql + " where coalesce(both_n, 0) >= 8 order by 6 desc limit 14")
+    ]
+    apart = [
+        {"a": a, "b": b, "both": n, "na": na, "nb": nb, "lift": round(l, 2)}
+        for a, b, n, na, nb, l in q(pair_sql + " where na.n >= 45 and nb.n >= 45 order by 6 limit 8")
+    ]
+    roles = ["data engineering", "analytics engineering", "analytics and BI", "data science and ML"]
+    role_n = {r: n for r, n in q(f"select role_family, count(*) from ats_jobs where role_family in ({', '.join(repr(r) for r in roles)}) group by 1")}
+    role_ai = {r: round(100 * v, 1) for r, v in q(
+        f"select role_family, avg(case when regexp_matches(lower(text), '{AI_ADS}') then 1 else 0 end) from ats_jobs group by 1")}
+    role_tools = [
+        {"role": r, "tool": t, "ads": a}
+        for r, t, a in q(f"""select j.role_family, t.tool, count(distinct j.job_id) ads from ats_jobs j join ats_job_tools t using (job_id)
+               where t.excluded_as is null and j.role_family in ({', '.join(repr(r) for r in roles)}) group by 1, 2""")
+    ]
+    (so_year,) = q("select max(year) from so_tool_usage where tool is not null")[0]
+    admired = [
+        {"tool": t, "used": round(u, 1), "want": round(w, 1), "admired": round(a, 1), "n": n}
+        for t, u, w, a, n in q(f"""select tool, used_pct, want_pct, admired_pct_of_users, used_n from so_tool_usage
+               where year = {so_year} and category = 'database' and tool is not null and used_n >= 200 order by admired_pct_of_users desc""")
+    ]
+    tl = ", ".join(f"'{t}'" for t in DEEP_TOOLS)
+    country = [
+        {"country": c, "tool": t, "pct": round(p, 1), "n": n}
+        for c, t, p, n in q(f"""select segment, tool, used_pct, answered_n from so_tool_usage_segments
+               where segment_type = 'country' and year = {so_year} and tool in ({tl}) and answered_n >= 400""")
+    ]
+    hn = [
+        {"tool": t, "y23": a, "y26": b, "y19": c}
+        for t, a, b, c in q("""select t.tool, max(per_1000_postings) filter (where year = 2023), max(per_1000_postings) filter (where year = 2026),
+               max(per_1000_postings) filter (where year = 2019) from tool_trends t group by 1
+               having max(per_1000_postings) filter (where year = 2026) >= 2 or max(per_1000_postings) filter (where year = 2023) >= 2""")
+    ]
+    posts = {y: n for y, n in q("select year(created_at), count(*) from reddit_posts where year(created_at) >= 2022 group by 1")}
+    (last_post,) = q("select max(created_at)::date::varchar from reddit_posts")[0]
+    rl = ", ".join(f"'{t}'" for t in REDDIT_TOOLS)
+    reddit = [
+        {"tool": t, "year": y, "threads": n, "pct": round(100 * n / posts[y], 1)}
+        for t, y, n in q(f"select tool, year, threads from reddit_tool_by_year where year >= 2022 and tool in ({rl})")
+    ]
+    pain = [
+        {"category": c, "year": y, "talks": t, "of": u, "pct": p}
+        for c, y, t, u, p in q("select category, year, talks, user_talks, share_pct from transcript_pain_by_year where year >= 2024")
+    ]
+    asks = [
+        {"tool": t, "requests": r, "projects": p, "votes": v}
+        for t, r, p, v in q("""select tool, sum(requests), count(*), sum(plus1_total) from gh_integration_requests
+               where project <> 'phlo' group by 1 order by 2 desc limit 14""")
+    ]
+    return {"deep": {
+        "firstHand": fh_n, "pairs": pairs, "apart": apart,
+        "roleN": role_n, "roleAi": role_ai, "roleTools": role_tools,
+        "soYear": so_year, "admired": admired, "country": country,
+        "hn": hn, "reddit": reddit, "redditPosts": posts, "redditTo": last_post,
+        "pain": pain, "asks": asks,
+    }}
+
+
 def main(db_path: str) -> None:
     con = duckdb.connect(db_path, read_only=True)
     base = json.loads(BASE.read_text())
@@ -554,6 +629,7 @@ def main(db_path: str) -> None:
     ]
     talk_signals = build_talk_signals(q)
     more = build_more_signals(q)
+    more.update(build_deep_signals(q))
 
     SIGNALS.write_text(json.dumps({
         "checked": CHECKED,
