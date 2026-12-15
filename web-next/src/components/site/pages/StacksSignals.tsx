@@ -10,6 +10,7 @@ type Signals = {
   soSize: Array<{ tool: string; size: string; pct: number; n: number }>
   soDataEngineers: Array<{ tool: string; year: number; pct: number; n: number }>
   migrations: Array<{ company: string; from: string; to: string; kind: string; status: string; url: string }>
+  surveys?: Array<{ survey: string; publisher: string; year: number; n: number; metric: string; tool: string; value: number; url: string }>
 }
 
 type Tip = { x: number; y: number; value: string; label: string } | null
@@ -46,7 +47,8 @@ const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0)
 const day = (iso: string) => { const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) }
 const num = (x: number) => x.toLocaleString('en-GB', { maximumFractionDigits: 1 })
 
-export function StacksSignals({ signals }: { signals: Signals }) {
+export function StacksSignals({ signals, only }: { signals: Signals; only?: string[] }) {
+  const has = (id: string) => !only || only.includes(id)
   const [tip, setTip] = useState<Tip>(null)
   const show = (value: string, label: string) => ({
     onPointerMove: (e: React.PointerEvent) => setTip({ x: e.clientX, y: e.clientY, value, label }),
@@ -106,18 +108,12 @@ export function StacksSignals({ signals }: { signals: Signals }) {
   const heat = (share: number, max: number) =>
     share ? `color-mix(in srgb, ${SLOT[0]} ${Math.round(12 + (78 * share) / max)}%, var(--card))` : 'transparent'
 
-  return (
-    <section id="checks" className="tile-v" style={{ background: 'var(--background)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <span className="eyebrow">03 · Checked against other sources</span>
-        <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-          Don't take the case studies' word for it.{' '}
-          <span style={{ color: 'var(--muted-foreground)' }}>
-            We checked them against companies' own job ads, Hacker News hiring posts and the Stack Overflow developer survey.
-          </span>
-        </p>
-      </div>
+  const ice = (signals.surveys || []).find((r) => r.metric === 'Iceberg in production')
 
+  return (
+    <>
+
+      {has('s-jobs') && (
       <Panel
         id="s-jobs" title="Do a company's own job ads name the same tools?"
         note={`For companies with data job ads on Greenhouse, Ashby or Lever (checked ${day(signals.checked)}), the share of tools named in their sources that also appear in their current ads. Tools that came from the ads themselves are left out. Tools with at least 8 checks in both groups.`}
@@ -152,11 +148,13 @@ export function StacksSignals({ signals }: { signals: Signals }) {
           ))}
         </div>
       </Panel>
+      )}
 
+      {has('s-hn') && (
       <Panel
         id="s-hn" title={`Tools named in Hacker News hiring posts, ${years[0]} to ${years[years.length - 1]}`}
         note={`Mentions per 1,000 “Who is hiring” posts each year, not counting a vendor's own posts. ${years[years.length - 1]} runs to early December. Startups and US tech firms dominate these posts, and each tool has only tens of mentions a year, so read the direction, not small differences.`}
-        summary="Hadoop, Spark and Kafka were the big hiring names in 2018 and have fallen steadily. Snowflake, ClickHouse, dbt, Databricks, DuckDB and Dagster rose in their place. Airflow held roughly level."
+        summary={`Hadoop, Spark and Kafka were the big hiring names in 2018 and have fallen steadily. Snowflake, ClickHouse, dbt, Databricks, DuckDB and Dagster rose in their place. Airflow held roughly level.${ice ? ` Iceberg mentions jumped after 2024, but only ${num(ice.value)}% of the ${ice.n ? ice.n.toLocaleString('en-GB') + ' ' : ''}teams in dbt Labs' ${ice.year} ${ice.survey} survey run it in production.` : ''}`}
       >
         <div className="g5" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 8 }}>
           {hnCards.map((c) => {
@@ -189,7 +187,9 @@ export function StacksSignals({ signals }: { signals: Signals }) {
           })}
         </div>
       </Panel>
+      )}
 
+      {has('s-so-size') && (
       <Panel
         id="s-so-size" title="Developers using each platform, by employer size"
         note="Stack Overflow Developer Survey 2025: share of all respondents at each employer size who used the platform in the past year. Developers, not only data teams."
@@ -231,7 +231,9 @@ export function StacksSignals({ signals }: { signals: Signals }) {
           </table>
         </div>
       </Panel>
+      )}
 
+      {has('s-so-de') && (
       <Panel
         id="s-so-de" title="Data engineers using each tool, by year"
         note={`Stack Overflow Developer Survey, respondents who call themselves data engineers. The group is small (${deN.map((n, i) => `${n.toLocaleString('en-GB')} in ${deYears[i]}`).join(', ')}), so treat the last year with care. PostgreSQL is shown for scale.`}
@@ -265,12 +267,15 @@ export function StacksSignals({ signals }: { signals: Signals }) {
           </table>
         </div>
       </Panel>
+      )}
 
+
+      {has('c-moves') && (
       <Panel
-        id="s-moves" title="Recorded moves from one platform to another"
+        id="c-moves" title="Recorded moves from one platform to another"
         note={`${signals.migrations.length} migrations described in the organisations' own sources or their suppliers' stories, grouped by route, with single moves listed together. Each name links to its source.`}
         summary={`Most moves leave Hadoop, Oracle, Teradata, SQL Server or Redshift. Only ${between} go between Snowflake, Databricks and BigQuery, and they go in every direction.`}
-      >
+        >
         <div style={{ overflowX: 'auto' }}>
           <table className="viz-table">
             <thead>
@@ -337,7 +342,8 @@ export function StacksSignals({ signals }: { signals: Signals }) {
             </tbody>
           </table>
         </div>
-      </Panel>
+        </Panel>
+      )}
 
       {tip ? (
         <div role="tooltip" className="viz-tip" style={{ left: Math.min(tip.x + 14, (typeof window !== 'undefined' ? window.innerWidth : 1440) - 240), top: tip.y + 14 }}>
@@ -345,6 +351,6 @@ export function StacksSignals({ signals }: { signals: Signals }) {
           <span>{tip.label}</span>
         </div>
       ) : null}
-    </section>
+    </>
   )
 }

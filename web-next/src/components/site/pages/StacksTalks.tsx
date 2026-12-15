@@ -16,7 +16,8 @@ type Tip = { x: number; y: number; value: string; label: string } | null
 const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0)
 const safe = (u: string) => (/^https:\/\/www\.youtube\.com\//.test(u || '') ? u : '')
 
-export function StacksTalks({ talks }: { talks: Talks }) {
+export function StacksTalks({ talks, only }: { talks: Talks; only?: string[] }) {
+  const has = (id: string) => !only || only.includes(id)
   const [tip, setTip] = useState<Tip>(null)
   const show = (value: string, label: string) => ({
     onPointerMove: (e: React.PointerEvent) => setTip({ x: e.clientX, y: e.clientY, value, label }),
@@ -70,18 +71,9 @@ export function StacksTalks({ talks }: { talks: Talks }) {
   }
 
   return (
-    <section id="talks" className="tile-v" style={{ background: 'var(--card)', padding: 56, display: 'flex', flexDirection: 'column', gap: 40 }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <span className="eyebrow">04 · Conference talks</span>
-        <p className="big" style={{ margin: 0, maxWidth: 940, fontSize: 30, lineHeight: 1.3, letterSpacing: '-0.02em' }}>
-          {T.talks.toLocaleString('en-GB')} talks, in the speakers' own words.{' '}
-          <span style={{ color: 'var(--muted-foreground)' }}>
-            Transcripts of conference talks from {T.first} to {T.last}: where they were given, the moves speakers describe and the problems they raise.
-            Most were given on a supplier's own stage, so read them with the host in mind.
-          </span>
-        </p>
-      </div>
+    <>
 
+      {has('t-hosts') && (
       <Panel
         id="t-hosts" title="Where the talks were given"
         note={`Talks with captions on each conference's official YouTube playlists, by who runs the event. A talk counts as a user organisation's when the agenda, title or description names a speaker from a company that uses the tools rather than sells them (${T.user.toLocaleString('en-GB')} talks). The rest are by suppliers, organisers or unnamed speakers.`}
@@ -115,7 +107,9 @@ export function StacksTalks({ talks }: { talks: Talks }) {
           ))}
         </div>
       </Panel>
+      )}
 
+      {has('t-moves') && (
       <Panel
         id="t-moves" title="Moves speakers describe, and whose stage they described them on"
         note={`A speaker from a user organisation says in the first person that it moved, or is moving, to a tool (${movesN} organisation and destination pairs). Found by phrase matching in the transcripts and read to drop false matches. Each name links to the moment in the talk. "On the destination's own stage" means every mention was at a conference run by the company or project behind the destination.`}
@@ -179,7 +173,9 @@ export function StacksTalks({ talks }: { talks: Talks }) {
         </div>
         <Legend items={[["On the destination's own stage", SLOT[0]], ['Elsewhere', OTHER]]} />
       </Panel>
+      )}
 
+      {has('t-problems') && (
       <Panel
         id="t-problems" title="Problems speakers bring up"
         note={`Share of talks that use each problem's words at least once, for speakers from user organisations (${T.user.toLocaleString('en-GB')} talks) and suppliers or organisers (${T.vendor.toLocaleString('en-GB')}). Word matching, not a reading of each talk: a speaker who says "at scale" counts towards Scale. The words matched most are shown under each problem.`}
@@ -216,6 +212,7 @@ export function StacksTalks({ talks }: { talks: Talks }) {
           ))}
         </div>
       </Panel>
+      )}
 
       {tip ? (
         <div role="tooltip" className="viz-tip" style={{ left: Math.min(tip.x + 14, (typeof window !== 'undefined' ? window.innerWidth : 1440) - 240), top: tip.y + 14 }}>
@@ -223,6 +220,6 @@ export function StacksTalks({ talks }: { talks: Talks }) {
           <span>{tip.label}</span>
         </div>
       ) : null}
-    </section>
+    </>
   )
 }

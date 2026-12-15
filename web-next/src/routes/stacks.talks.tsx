@@ -4,11 +4,11 @@ import { StacksBoard } from '../components/site/pages/Stacks'
 export const Route = createFileRoute('/stacks/talks')({
   head: () => ({
     meta: [
-      { title: 'Data stacks in conference talks | phlo' },
+      { title: 'Data stacks research | phlo' },
       {
         name: 'description',
         content:
-          'What 3,055 data conference talk transcripts show: who hosts the events, the platform moves speakers describe and the problems they raise.',
+          'Data stacks research.',
       },
     ],
   }),
