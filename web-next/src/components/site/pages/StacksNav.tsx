@@ -16,7 +16,7 @@ export const STACKS_SECTIONS: Array<{ id: StacksView; n: string; label: string; 
 const PANEL_PAGE: Record<string, StacksView> = {
   'c-size': 'platforms', 's-so-size': 'platforms', 'c-region': 'platforms', 'c-sector': 'platforms',
   'c-layers': 'tools', 'c-typical': 'tools', 'c-tools-size': 'tools', 's-hn': 'tools', 's-so-de': 'tools',
-  's-pypi': 'tools', 's-surveys': 'tools', 'i-terms': 'ideas', 'i-hosts': 'ideas', 'i-outside': 'ideas',
+  's-pypi': 'tools', 's-surveys': 'tools', 'c-pairs': 'tools', 's-roles': 'tools', 's-admired': 'tools', 's-hn-move': 'tools', 's-country': 'platforms', 'i-reddit': 'ideas', 't-pain-years': 'change', 'c-asks': 'change', 'i-terms': 'ideas', 'i-hosts': 'ideas', 'i-outside': 'ideas',
   'c-moves': 'change', 's-moves': 'change', 't-moves': 'change', 't-problems': 'change', 'c-reasons': 'change', 'c-github': 'change',
   's-jobs': 'method', 't-hosts': 'method', 'c-year': 'method',
   stacks: 'table', charts: 'platforms', checks: 'method', talks: 'change', method: 'method',
