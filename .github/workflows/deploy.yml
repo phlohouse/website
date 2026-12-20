@@ -35,7 +35,7 @@ jobs:
       - run: cp dist/client/index.html dist/client/404.html
         working-directory: web-next
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web-next/dist/client
 
