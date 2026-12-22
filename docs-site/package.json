@@ -1,0 +1,17 @@
+{
+  "name": "phlo-docs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "node scripts/sync.mjs && blume dev",
+    "build": "node scripts/sync.mjs && blume build && node scripts/merge.mjs",
+    "validate": "blume validate"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "blume": "^2.3.2"
+  }
+}
