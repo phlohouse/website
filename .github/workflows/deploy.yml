@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Pick up documentation changes merged in phlohouse/phlo.
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
@@ -24,7 +27,9 @@ jobs:
         with:
           node-version: 26
           cache: npm
-          cache-dependency-path: web-next/package-lock.json
+          cache-dependency-path: |
+            web-next/package-lock.json
+            docs-site/package-lock.json
 
       - run: npm ci
         working-directory: web-next
@@ -32,8 +37,12 @@ jobs:
       - run: npm run build
         working-directory: web-next
 
-      - run: cp dist/client/index.html dist/client/404.html
-        working-directory: web-next
+      # The docs come from phlohouse/phlo main and are added to web-next's output.
+      - run: npm ci
+        working-directory: docs-site
+
+      - run: npm run build
+        working-directory: docs-site
 
       - uses: actions/upload-pages-artifact@v5
         with:

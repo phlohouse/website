@@ -1,0 +1,13 @@
+/* The website's dark palette (web-next/src/site.css). */
+:root,
+:root[data-theme='dark'] {
+  --blume-background: #0f1115;
+  --blume-foreground: #eceef1;
+  --blume-muted: #171a1f;
+  --blume-muted-foreground: #aeb2ba;
+  --blume-border: #272b32;
+  --blume-accent: #7fb4f2;
+  --blume-action: #2873c9;
+  --blume-action-foreground: #ffffff;
+  --blume-code-background: #13161a;
+}

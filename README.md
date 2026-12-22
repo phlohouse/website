@@ -1,6 +1,6 @@
 # Phlo Website
 
-Static website for [Phlo](https://github.com/iamgp/phlo) — a modern data lakehouse platform.
+Static website for [Phlo](https://github.com/phlohouse/phlo) — a modern data lakehouse platform.
 
 Deployed to GitHub Pages at `phlohouse.com`.
 
@@ -27,13 +27,19 @@ cd web-next
 npm run build   # outputs to dist/client/
 ```
 
-The build uses the committed MDX files in `web-next/content/phlo-docs/` as the website source of truth.
+## Documentation
 
-## Documentation Content
+`/docs` is built with [Blume](https://useblume.dev) from the Markdown in [phlohouse/phlo `docs/`](https://github.com/phlohouse/phlo/tree/main/docs). Edit documentation there, not here. The site rebuilds daily, and you can run the deploy workflow to publish sooner.
 
-Documentation pages live in `web-next/content/phlo-docs/`. Update those files directly when changing public website documentation.
+`docs-site/` holds the sidebar order (`nav.json`), the theme, the published agent skill, and the two scripts that fetch the Markdown and add the output to the website build.
 
-Do not add private audit notes, temporary investigation reports, or one-off internal release proposals to the public docs tree.
+```bash
+cd web-next && npm ci && npm run build && cd ..
+cd docs-site && npm ci && npm run build      # fetches phlo main
+PHLO_DIR=../../phlo npm run dev              # preview a local phlo checkout
+```
+
+Agents get `/llms.txt`, `/llms-full.txt`, a `.md` copy of every docs page and `/skill.md`.
 
 ## Stacks page data
 
