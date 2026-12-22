@@ -1,4 +1,8 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'blume'
+
+// Written by scripts/sync.mjs.
+const release = existsSync('release.json') ? JSON.parse(readFileSync('release.json', 'utf8')).version : null
 
 export default defineConfig({
   title: 'phlo',
@@ -25,6 +29,12 @@ export default defineConfig({
     ],
   },
   feedback: false,
+  ...(release && {
+    banner: {
+      content: `These docs follow phlo's main branch, which can be ahead of the latest release, ${release}.`,
+      dismissible: true,
+    },
+  }),
   agents: {
     llmsTxt: {
       details: [

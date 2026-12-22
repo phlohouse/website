@@ -22,6 +22,12 @@ if (!phlo) {
 }
 const docs = join(phlo, 'docs')
 
+// The docs follow main, so say which release readers can install today.
+const newest = execFileSync('git', ['ls-remote', '--tags', '--refs', '--sort=-v:refname', `${repo}.git`, 'v[0-9]*'])
+  .toString()
+  .match(/refs\/tags\/v(\d+\.\d+\.\d+)$/m)?.[1]
+writeFileSync(join(site, 'release.json'), JSON.stringify({ version: newest ?? null }) + '\n')
+
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],

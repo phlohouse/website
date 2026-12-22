@@ -3,3 +3,4 @@ content/
 .phlo-src/
 .blume/
 dist/
+release.json
