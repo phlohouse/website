@@ -8,15 +8,26 @@
     { "dir": "architecture", "title": "Architecture" },
     { "dir": "contributing", "title": "Contributing" }
   ],
-  "guideGroups": [
-    { "slug": "get-data-in", "title": "Get data in", "pages": ["connect-your-first-api", "ingest-data", "load-files", "data-intervals", "control-how-rows-are-written", "sync-fivetran-connections", "sync-airbyte-connections", "connect-warehouses"] },
-    { "slug": "model", "title": "Model and check", "pages": ["add-quality-checks", "transform-with-dbt", "try-a-model-change", "adopt-a-dbt-project", "adopt-history-table", "transform-with-phlo-transform", "evolve-a-schema", "test-a-project"] },
-    { "slug": "stack", "title": "Choose a stack", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "move-between-stacks", "keep-tables-in-your-bucket", "run-phlo-on-airflow", "run-phlo-on-dbos", "develop-natively", "example-lakehouses"] },
-    { "slug": "use", "title": "Use the data", "pages": ["expose-data", "connect-tools", "define-metrics", "use-notebooks", "export-files", "deliver-exports"] },
-    { "slug": "secure", "title": "Secure and govern", "pages": ["secure-the-stack", "manage-secrets", "govern-a-dataset", "collect-evidence", "retain-data"] },
-    { "slug": "operate", "title": "Operate", "pages": ["monitor-and-debug", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo"] },
-    { "slug": "extend", "title": "Extend", "pages": ["write-a-plugin"] }
-  ],
+  "groups": {
+    "concepts": [
+      { "slug": "big-picture", "title": "The big picture", "pages": ["how-phlo-works", "data-engineering-lifecycle", "warehouses-lakes-and-lakehouses", "batch-and-streaming", "plugins-and-capabilities", "glossary"] },
+      { "slug": "store", "title": "Storing data", "pages": ["rows-and-columns", "files-and-table-formats", "partitioning-and-small-files", "transactions-and-concurrent-writes", "how-a-query-runs"] },
+      { "slug": "load", "title": "Getting data in", "pages": ["etl-and-elt", "full-and-incremental-loads", "late-data", "retries-without-duplicates"] },
+      { "slug": "shape", "title": "Modelling", "pages": ["bronze-silver-and-gold", "star-schemas", "slowly-changing-dimensions", "metrics-and-the-semantic-layer"] },
+      { "slug": "trust", "title": "Trusting data", "pages": ["data-quality", "write-audit-publish", "schema-changes-and-contracts", "lineage", "freshness-and-service-levels"] },
+      { "slug": "run", "title": "Running it", "pages": ["orchestration", "assets-partitions-and-schedules", "environments-and-deployment", "observability", "backups-and-recovery"] },
+      { "slug": "share", "title": "Sharing and protecting", "pages": ["ways-to-serve-data", "data-products-and-ownership", "governance-and-datasets", "privacy-and-access", "evidence-audit-and-compliance"] }
+    ],
+    "guides": [
+      { "slug": "get-data-in", "title": "Get data in", "pages": ["connect-your-first-api", "ingest-data", "load-files", "data-intervals", "control-how-rows-are-written", "sync-fivetran-connections", "sync-airbyte-connections", "connect-warehouses"] },
+      { "slug": "model", "title": "Model and check", "pages": ["add-quality-checks", "transform-with-dbt", "try-a-model-change", "adopt-a-dbt-project", "adopt-history-table", "transform-with-phlo-transform", "evolve-a-schema", "test-a-project"] },
+      { "slug": "stack", "title": "Choose a stack", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "move-between-stacks", "keep-tables-in-your-bucket", "run-phlo-on-airflow", "run-phlo-on-dbos", "develop-natively", "example-lakehouses"] },
+      { "slug": "use", "title": "Use the data", "pages": ["expose-data", "connect-tools", "define-metrics", "use-notebooks", "export-files", "deliver-exports"] },
+      { "slug": "secure", "title": "Secure and govern", "pages": ["secure-the-stack", "manage-secrets", "govern-a-dataset", "collect-evidence", "retain-data"] },
+      { "slug": "operate", "title": "Operate", "pages": ["monitor-and-debug", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "put-a-version-live", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo"] },
+      { "slug": "extend", "title": "Extend", "pages": ["write-a-plugin"] }
+    ]
+  },
   "skip": ["^research/", "^reference/unified-api-"],
   "agentExclude": ["^architecture/decisions/", "^contributing/"]
 }

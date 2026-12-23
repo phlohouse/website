@@ -39,7 +39,7 @@ export default defineConfig({
     llmsTxt: {
       details: [
         'phlo is a Python framework for building a lakehouse: ingestion, quality and transformation assets are decorated Python functions, and the `phlo` CLI generates and runs the stack. It is alpha software.',
-        'Install with `uv pip install "phlo[defaults]"` (Python 3.12 to 3.14, Docker or Podman), then `phlo init my-project`.',
+        'Create a project with `uvx --from "phlo[defaults]" phlo init my-project` (Python 3.12 to 3.14, Docker or Podman), then run commands in it with `uv run phlo`.',
         'Every page is also plain Markdown: add `.md` to its URL.',
       ].join('\n\n'),
     },
