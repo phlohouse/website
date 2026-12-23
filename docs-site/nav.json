@@ -28,6 +28,6 @@
       { "slug": "extend", "title": "Extend", "pages": ["write-a-plugin"] }
     ]
   },
-  "skip": ["^research/", "^reference/unified-api-"],
+  "skip": [],
   "agentExclude": ["^architecture/decisions/", "^contributing/"]
 }
