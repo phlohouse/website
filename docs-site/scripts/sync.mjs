@@ -2,7 +2,7 @@
 // The Markdown in the phlo repo stays the source of truth: edit it there.
 // Set PHLO_DIR to build from a local checkout instead of fetching main.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -45,7 +45,11 @@ const published = new Set(
 const route = (file) =>
   '/' + file.replace(/\.md$/, '').replace(/(^|\/)\d+[-_.](?=\D)/g, '$1').replace(/(^|\/)index$/, '')
 
+const isImage = (path) => /\.(svg|png|jpe?g|webp|gif)$/i.test(path)
+const images = new Set()
+
 // Relative links become site routes, or GitHub links when the target is not a page.
+// An image is copied next to the pages, so that Blume can size and optimise it.
 function rewriteTarget(target, from) {
   if (/^([a-z]+:|#|\/)/i.test(target)) return target
   const [path, hash] = target.split('#')
@@ -56,6 +60,10 @@ function rewriteTarget(target, from) {
     if (published.has(candidate)) return (route(candidate) || '/') + anchor
   }
   const onDisk = join(phlo, resolved)
+  if (inDocs && isImage(inDocs) && existsSync(onDisk)) {
+    images.add(inDocs)
+    return posix.relative(posix.dirname(destination(from)), inDocs)
+  }
   if (!existsSync(onDisk)) {
     console.warn(`sync: ${from} links to ${target}, which does not exist`)
     return `${repo}/tree/${ref}/${resolved}${anchor}`
@@ -100,12 +108,17 @@ function summarise(body) {
   return sentence && sentence.length > 60 ? sentence : `${text.slice(0, 197).replace(/\s+\S*$/, '')}...`
 }
 
-const groupOf = new Map(nav.guideGroups.flatMap((g) => g.pages.map((p) => [`guides/${p}.md`, g.slug])))
-const destination = (file) => {
-  if (!file.startsWith('guides/') || file === 'guides/index.md') return file
+// Guides and concepts are shown in groups: folders in brackets, which are not part of the URL.
+const groupedDirs = Object.keys(nav.groups)
+const groupOf = new Map(
+  groupedDirs.flatMap((dir) => nav.groups[dir].flatMap((g) => g.pages.map((p) => [`${dir}/${p}.md`, g.slug]))),
+)
+function destination(file) {
+  const dir = groupedDirs.find((d) => file.startsWith(`${d}/`))
+  if (!dir || file === `${dir}/index.md`) return file
   const slug = groupOf.get(file)
-  if (!slug) console.warn(`sync: ${file} is not in a guide group in nav.json`)
-  return file.replace('guides/', `guides/(${slug ?? 'more'})/`)
+  if (!slug) console.warn(`sync: ${file} is not in a group in nav.json`)
+  return file.replace(`${dir}/`, `${dir}/(${slug ?? 'more'})/`)
 }
 
 const write = (path, text) => {
@@ -138,13 +151,19 @@ nav.sections.forEach((section, order) => {
   writeMeta(section.dir, {
     title: section.title,
     order,
-    ...(section.dir === 'guides' ? {} : { pages: pages.filter((p) => p !== 'index') }),
+    ...(groupedDirs.includes(section.dir) ? {} : { pages: pages.filter((p) => p !== 'index') }),
   })
 })
-nav.guideGroups.forEach((group, order) =>
-  writeMeta(`guides/(${group.slug})`, { title: group.title, order, display: 'group', pages: group.pages }),
-)
+for (const dir of groupedDirs) {
+  nav.groups[dir].forEach((group, order) =>
+    writeMeta(`${dir}/(${group.slug})`, { title: group.title, order, display: 'group', pages: group.pages }),
+  )
+}
+for (const image of images) {
+  mkdirSync(dirname(join(out, image)), { recursive: true })
+  copyFileSync(join(docs, image), join(out, image))
+}
 if (published.has('architecture/decisions/index.md')) {
   writeMeta('architecture/decisions', { title: 'Decision records', display: 'group', collapsed: true })
 }
-console.log(`sync: ${published.size} pages from ${process.env.PHLO_DIR ? phlo : `${repo}@${ref}`}`)
+console.log(`sync: ${published.size} pages and ${images.size} images from ${process.env.PHLO_DIR ? phlo : `${repo}@${ref}`}`)
