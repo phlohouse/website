@@ -12,13 +12,11 @@
   --blume-code-background: #13161a;
 }
 
-/* On a phone, show a whole command instead of its first words. */
-@media (max-width: 640px) {
-  pre[data-icon="gnubash"] code,
-  pre[data-icon="gnubash"] code .line {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
+/* Show a whole command instead of its first words. */
+pre[data-icon="gnubash"] code,
+pre[data-icon="gnubash"] code .line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* On a phone, output fits more columns, and names in a table break instead of being cut off. */
@@ -40,5 +38,42 @@
   td code {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+/* On a computer, use the space: a wider page, larger text to keep its lines readable, narrower menus. */
+@media (min-width: 1024px) {
+  :root {
+    --blume-content-width: 56rem;
+  }
+
+  .prose {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .prose table {
+    font-size: 0.9375rem;
+  }
+
+  /* A long page name takes two lines in the menu instead of being cut off. */
+  aside .truncate {
+    white-space: normal;
+  }
+
+  div[class*='lg:grid-cols-[17.5rem'] {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  div[class*='xl:grid-cols-[17.5rem'] {
+    grid-template-columns: 15rem minmax(0, 1fr) 15rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --blume-content-width: 64rem;
   }
 }
