@@ -1,9 +1,9 @@
 {
   "sections": [
     { "dir": "getting-started", "title": "Get started" },
-    { "dir": "learn", "title": "Learn" },
+    { "dir": "learn", "title": "Course" },
     { "dir": "concepts", "title": "Concepts" },
-    { "dir": "guides", "title": "Guides" },
+    { "dir": "guides", "title": "How-to guides" },
     { "dir": "reference", "title": "Reference" },
     { "dir": "architecture", "title": "Architecture" },
     { "dir": "contributing", "title": "Contributing" }
@@ -20,12 +20,12 @@
     ],
     "guides": [
       { "slug": "get-data-in", "title": "Get data in", "pages": ["connect-your-first-api", "ingest-data", "load-files", "data-intervals", "control-how-rows-are-written", "sync-fivetran-connections", "sync-airbyte-connections", "connect-warehouses"] },
-      { "slug": "model", "title": "Model and check", "pages": ["add-quality-checks", "transform-with-dbt", "try-a-model-change", "adopt-a-dbt-project", "transform-with-phlo-transform", "evolve-a-schema", "test-a-project"] },
-      { "slug": "stack", "title": "Choose a stack", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "move-between-stacks", "keep-tables-in-your-bucket", "run-phlo-on-airflow", "run-phlo-on-dbos"] },
-      { "slug": "use", "title": "Use the data", "pages": ["expose-data", "connect-tools", "define-metrics", "use-notebooks", "export-files"] },
-      { "slug": "secure", "title": "Secure and govern", "pages": ["secure-the-stack", "manage-secrets", "govern-a-dataset", "collect-evidence", "retain-data"] },
-      { "slug": "operate", "title": "Operate", "pages": ["monitor-and-debug", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "put-a-version-live", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo"] },
-      { "slug": "extend", "title": "Extend", "pages": ["write-a-plugin"] }
+      { "slug": "model", "title": "Model and check it", "pages": ["add-quality-checks", "transform-with-dbt", "try-a-model-change", "change-a-model", "adopt-a-dbt-project", "transform-with-phlo-transform", "evolve-a-schema", "test-a-project"] },
+      { "slug": "use", "title": "Use it", "pages": ["expose-data", "connect-tools", "define-metrics", "use-notebooks", "export-files"] },
+      { "slug": "stack", "title": "Choose what it runs on", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "move-between-stacks", "keep-tables-in-your-bucket", "run-phlo-on-airflow", "run-phlo-on-dbos"] },
+      { "slug": "operate", "title": "Keep it running", "pages": ["monitor-and-debug", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "put-a-version-live", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo"] },
+      { "slug": "secure", "title": "Protect it", "pages": ["secure-the-stack", "manage-secrets", "govern-a-dataset", "collect-evidence", "retain-data"] },
+      { "slug": "extend", "title": "Add to Phlo", "pages": ["write-a-plugin"] }
     ]
   },
   "skip": [],
