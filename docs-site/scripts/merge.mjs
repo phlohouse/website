@@ -17,7 +17,7 @@ const moved = {
   packages: '/docs/reference/packages',
   setup: '/docs/guides/secure-the-stack',
   operations: '/docs/guides/run-in-production',
-  reference: '/docs/reference/cli',
+  reference: '/docs/reference',
 }
 for (const [from, to] of Object.entries(moved)) {
   mkdirSync(join(web, from), { recursive: true })

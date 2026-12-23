@@ -24,6 +24,10 @@ const moved = {
   '/guides/adopt-history-table': '/reference/adopt-history-table',
   '/reference/errors': '/guides/troubleshoot-errors',
   '/reference/glossary': '/concepts/glossary',
+  '/reference/capabilities-and-plugins': '/reference/plugin-api',
+  '/reference/observatory-extensions': '/reference/plugin-api',
+  '/reference/templates': '/reference/project-layout',
+  '/reference/operation-journal': '/architecture/operation-journal',
   '/reference/public-name-compatibility': '/reference/stability-policy',
 }
 
