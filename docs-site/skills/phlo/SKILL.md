@@ -14,6 +14,7 @@ phlo is an alpha Python lakehouse framework, so its API changes between releases
 - https://phlohouse.com/llms-full.txt is every page in one file.
 
 Start with https://phlohouse.com/docs/getting-started/first-pipeline.md for a new project,
+https://phlohouse.com/docs/guides.md to find the steps for one job,
 https://phlohouse.com/docs/reference/cli.md for commands, and
 https://phlohouse.com/docs/guides/troubleshoot-errors.md when a command fails.
 
