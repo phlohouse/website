@@ -11,3 +11,12 @@
   --blume-action-foreground: #ffffff;
   --blume-code-background: #13161a;
 }
+
+/* On a phone, show a whole command instead of its first words. */
+@media (max-width: 640px) {
+  pre[data-icon="gnubash"] code,
+  pre[data-icon="gnubash"] code .line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
