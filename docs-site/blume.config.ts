@@ -18,6 +18,12 @@ const moved = {
   '/learn/10-incidents-and-debugging': '/learn/when-the-data-goes-wrong',
   '/learn/11-performance-and-cost': '/concepts/how-a-query-runs',
   '/learn/12-extending-phlo': '/guides/write-a-plugin',
+  '/guides/deliver-exports': '/guides/export-files',
+  '/guides/develop-natively': '/guides/test-a-project',
+  '/guides/example-lakehouses': '/guides/choose-your-stack',
+  '/guides/adopt-history-table': '/reference/adopt-history-table',
+  '/reference/errors': '/guides/troubleshoot-errors',
+  '/reference/glossary': '/concepts/glossary',
   '/reference/public-name-compatibility': '/reference/stability-policy',
 }
 

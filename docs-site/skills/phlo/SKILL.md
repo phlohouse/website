@@ -15,7 +15,7 @@ phlo is an alpha Python lakehouse framework, so its API changes between releases
 
 Start with https://phlohouse.com/docs/getting-started/first-pipeline.md for a new project,
 https://phlohouse.com/docs/reference/cli.md for commands, and
-https://phlohouse.com/docs/reference/errors.md when a command fails.
+https://phlohouse.com/docs/guides/troubleshoot-errors.md when a command fails.
 
 ## Work in a project
 

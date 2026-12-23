@@ -20,3 +20,25 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* On a phone, output fits more columns, and names in a table break instead of being cut off. */
+@media (max-width: 640px) {
+  pre:not([data-icon]),
+  pre:not([data-icon]) code {
+    font-size: 10.5px;
+  }
+
+  th,
+  th * {
+    white-space: normal !important;
+  }
+
+  td:has(code) {
+    min-width: 8rem;
+  }
+
+  td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
