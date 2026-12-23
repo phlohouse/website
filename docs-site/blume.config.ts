@@ -4,12 +4,30 @@ import { defineConfig } from 'blume'
 // Written by scripts/sync.mjs.
 const release = existsSync('release.json') ? JSON.parse(readFileSync('release.json', 'utf8')).version : null
 
+// Pages of the first Learn series, and the chapter or page that now covers each.
+const moved = {
+  '/learn/01-what-data-engineering-is': '/concepts/data-engineering-lifecycle',
+  '/learn/02-your-first-phlo-project': '/learn/load-the-shop',
+  '/learn/03-ingestion-with-dlt': '/learn/load-the-shop',
+  '/learn/04-tables-with-iceberg-and-nessie': '/concepts/files-and-table-formats',
+  '/learn/05-orchestration-with-dagster': '/learn/run-it-every-day',
+  '/learn/06-transformation-with-dbt': '/learn/turn-it-into-answers',
+  '/learn/07-quality-with-pandera': '/learn/load-the-shop',
+  '/learn/08-schema-evolution-and-contracts': '/learn/when-the-data-goes-wrong',
+  '/learn/09-observability': '/learn/run-it-every-day',
+  '/learn/10-incidents-and-debugging': '/learn/when-the-data-goes-wrong',
+  '/learn/11-performance-and-cost': '/concepts/how-a-query-runs',
+  '/learn/12-extending-phlo': '/guides/write-a-plugin',
+  '/reference/public-name-compatibility': '/reference/stability-policy',
+}
+
 export default defineConfig({
   title: 'phlo',
   description: 'Documentation for phlo, the plug-and-play lakehouse framework for Python.',
   logo: { image: '/phlo-mark.svg', text: 'phlo', href: '/' },
   content: { root: 'content' },
   basePath: '/docs',
+  redirects: Object.entries(moved).map(([from, to]) => ({ from, to })),
   theme: {
     mode: 'dark',
     toggle: false,
