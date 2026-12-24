@@ -210,7 +210,7 @@ const v: any = {
     {
       "n": "01",
       "label": "Start a project from a template",
-      "cmd": "uvx --from \"phlo[defaults]\" phlo init my-lakehouse --template csv-batch"
+      "cmd": "uvx --python 3.14 --from \"phlo[defaults]\" phlo init my-lakehouse --template csv-batch"
     },
     {
       "n": "02",
