@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 type ButtonProps = { children?: ReactNode; size?: 'sm' | 'md' | 'lg'; variant?: 'primary' | 'outline' }
 
@@ -61,5 +61,24 @@ export function RunStrip({ runs, size = 'md' }: { runs: string[]; size?: string 
         )
       })}
     </div>
+  )
+}
+
+// Heights of the Observatory pictures, which are all 2880 wide. They keep the
+// page from moving while a picture loads.
+const SHOT_HEIGHTS = { home: 1800, query: 1800, table: 1800, branches: 1800, runs: 1520, tables: 1120, sources: 1120 }
+
+/** A picture of Observatory in the reader's theme. A section that is always dark passes `dark`. */
+export function Shot({ name, alt, dark = false, style }: { name: keyof typeof SHOT_HEIGHTS; alt: string; dark?: boolean; style?: CSSProperties }) {
+  // The hidden one of the two is lazy, so the browser does not fetch it.
+  const picture = (theme: string, className: string) => (
+    <img src={`/site/observatory-${name}-${theme}.webp`} className={className} alt={alt} width={2880} height={SHOT_HEIGHTS[name]} loading="lazy" style={style} />
+  )
+  if (dark) return picture('dark', 'shot')
+  return (
+    <>
+      {picture('light', 'shot shot-light')}
+      {picture('dark', 'shot shot-dark')}
+    </>
   )
 }

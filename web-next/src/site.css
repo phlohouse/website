@@ -11,6 +11,7 @@ html,body{margin:0;background:var(--background);color:var(--foreground);font-fam
 .tile{border-radius:16px;border:1px solid var(--border-card);overflow:hidden;min-width:0;box-sizing:border-box}
 @media (max-width:860px){.g2,.g3,.g4,.hero{grid-template-columns:minmax(0,1fr) !important}.navlinks{display:none !important}.big{font-size:22px !important}.tile{padding:24px !important;min-height:0 !important}.g2{gap:28px}}
 @keyframes phflow{to{stroke-dashoffset:-20}}.flow{stroke-dasharray:4 6;animation:phflow 1.2s linear infinite}@keyframes phpulse{0%,100%{opacity:.25}50%{opacity:.9}}.pulse{animation:phpulse 2.6s ease-in-out infinite}@keyframes phin{0%,40%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}.newrow{animation:phin 1.8s ease-out both}@keyframes phgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.bar{transform-origin:left;animation:phgrow 1.2s cubic-bezier(.2,.7,.2,1) both}@media (prefers-reduced-motion:reduce){.flow,.pulse,.newrow,.bar{animation:none}}@media (max-width:860px){.hidem{display:none !important}.stackm{grid-template-columns:minmax(0,1fr) !important;row-gap:8px}}
+.shot{display:block;width:100%;height:auto;box-sizing:border-box}.shot-light,[data-theme=light] .shot-dark{display:none}[data-theme=light] .shot-light{display:block}
 /* Stacks page */
 .tile-v{border-radius:16px;border:1px solid var(--border-card);min-width:0;box-sizing:border-box}
 .mono{font-family:'Geist Mono',ui-monospace,monospace}
