@@ -39,9 +39,9 @@ export default defineConfig({
   basePath: '/docs',
   redirects: Object.entries(moved).map(([from, to]) => ({ from, to })),
   theme: {
-    mode: 'dark',
-    toggle: false,
-    accent: '#7fb4f2',
+    mode: 'system',
+    toggle: true,
+    accent: { light: '#0b6bcb', dark: '#7fb4f2' },
     fonts: { display: 'geist', body: 'geist', mono: 'geist-mono' },
   },
   navigation: {
