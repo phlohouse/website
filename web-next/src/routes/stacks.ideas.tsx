@@ -14,7 +14,7 @@ export const Route = createFileRoute('/stacks/ideas')({
   }),
   component: () => (
     <div className="site-page">
-      <StacksBoard dark view="ideas" />
+      <StacksBoard view="ideas" />
     </div>
   ),
 })

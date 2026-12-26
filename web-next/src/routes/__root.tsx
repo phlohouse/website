@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
 import siteCss from '../site.css?url'
+import { THEME_SCRIPT } from '../theme'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -41,8 +42,9 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className="ph-d dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

@@ -9,9 +9,9 @@ type Row = {
   year?: number | string
 }
 
-// Categorical slots, dark steps, in validated order (adjacent CVD and normal-vision checks pass on #171a1f).
-export const SLOT = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23']
-export const OTHER = '#56606c'
+// Categorical slots in validated order. site.css has the steps for light and dark; adjacent colour-blind and normal-vision checks pass on each card colour.
+export const SLOT = ['var(--viz-1)', 'var(--viz-2)', 'var(--viz-3)', 'var(--viz-4)', 'var(--viz-5)', 'var(--viz-6)']
+export const OTHER = 'var(--viz-other)'
 
 const PLATFORMS: Array<[string, string]> = [
   ['Snowflake', 'Snowflake'],
@@ -121,7 +121,7 @@ export function StacksCharts({ rows, only }: { rows: Row[]; only?: string[] }) {
                       style={{ flex: `${p.n} 0 0`, minWidth: 3, background: p.color, borderRadius: 4, display: 'flex', alignItems: 'center', paddingLeft: 8, overflow: 'hidden' }}
                     >
                       {pct(p.n, band.total) >= 9 ? (
-                        <span style={{ fontSize: 12, fontWeight: 500, color: '#0f1115' }}>{pct(p.n, band.total)}%</span>
+                        <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--viz-ink)' }}>{pct(p.n, band.total)}%</span>
                       ) : null}
                     </div>
                   ) : null,
@@ -193,7 +193,7 @@ export function StacksCharts({ rows, only }: { rows: Row[]; only?: string[] }) {
                       className="viz-mark"
                       {...show(`${c.n} of ${c.total} (${c.share}%)`, `${r.tool} · ${SIZES[i][1]} staff`)}
                       style={{
-                        background: c.share ? `color-mix(in srgb, #338ced ${Math.round(12 + (78 * c.share) / data.heatMax)}%, var(--card))` : 'transparent',
+                        background: c.share ? `color-mix(in srgb, var(--viz-1) ${Math.round(12 + (78 * c.share) / data.heatMax)}%, var(--card))` : 'transparent',
                         color: c.share ? 'var(--foreground)' : 'var(--faint)',
                       }}
                     >
