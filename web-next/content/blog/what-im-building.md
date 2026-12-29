@@ -4,7 +4,7 @@ description: An introduction to phlo, the lakehouse framework I work on, and to 
 date: 2027-01-05
 ---
 
-In October 2025 I started a data platform. The first commit described eleven services, six of which were there to copy data from one place to another. Four days later there were twenty-one. There was something to run jobs on a timetable, something to draw charts, a catalogue of the data with its own search engine, and two kinds of database.
+In October 2025 I started a data platform. The first commit described eleven services, six of which were one optional tool for copying data. Four days later there were twenty-one. There was something to run jobs on a timetable, something to draw charts, a catalogue of the data with its own search engine, and two kinds of database.
 
 ![The services grouped by job. On 7 October 2025 there are eleven: two run jobs, one draws charts, two store data and six copy data. On 11 October there are twenty-one: seven copy data, and nine more are for a data catalogue.](/blog/images/eleven-services.svg)
 
@@ -26,7 +26,7 @@ Two tools need the same password, or have to start in the right order, or disagr
 
 Say a shop exports its orders every night, and you want them in a table by the morning.
 
-With phlo you write a Python function that reads the export, and a short description of what a good row looks like: every order has a number, and no amount is negative. phlo runs the function each day and checks the rows before it writes any of them. If one is wrong, the run stops, tells you which rule was broken, and leaves the table as it was. If you load the same day twice, you don't get the orders twice. After that you write SQL to turn the orders into whatever people want to look at.
+With phlo you write a Python function that reads the export, and a short description of what a good row looks like: every order has a number, and no amount is negative. phlo runs the function each day and checks the rows before it writes any of them. If one is wrong, the run stops, tells you which rule was broken, and leaves the table as it was. By default, loading the same day twice doesn't give you the orders twice. After that you write SQL to turn the orders into whatever people want to look at.
 
 ![Two nights of orders. When every row passes the check, the orders are added to the table. When one amount is below 0, the run stops and the table is unchanged.](/blog/images/a-night-of-orders.svg)
 
@@ -38,18 +38,16 @@ The first drawing of all this had DuckDB, which runs queries, and DuckLake, whic
 
 Last month I added a small version, for one person on one machine, with no Docker and no servers to run. It uses DuckDB and DuckLake.
 
-So it's back where it started, with one difference. A project can begin on the small version and move to the big one later. A command copies the tables across and lists any SQL that needs changing first, and the loading code is the same on both. The small version isn't in a release yet, so for now you'd install it from GitHub.
+So it's back where it started, with one difference. A project can begin on the small version and move to the big one later. A command lists any SQL that needs changing and copies the tables across, and the loading code is the same on both. The small version isn't in a release yet, so for now you'd install it from GitHub.
 
 ![The same loading code runs on two versions. The small one uses DuckLake, DuckDB, DBOS and a folder. The big one uses Iceberg and Nessie, Trino, Dagster and MinIO.](/blog/images/the-same-code.svg)
 
 ---
 
-I'll be writing about two things here.
+I'll mostly be writing about building phlo, including what went wrong. Next week it's the small version: what I took away to get there, what that costs you, and how it compares with the big one. After that there's what happened when a project moved from one to the other, a feature for stopping bad data that let some through, and a package that passed its tests and could never have worked.
 
-The first is building phlo, including what went wrong.
+Posts about how other organisations run their data will come later. I keep a list of them [on this site](/stacks/), with a link to where each entry came from.
 
-The second is how other organisations run their data. I keep a list of them, which is [on this site](/stacks/), with a link to where each entry came from. Next week's post uses it to find out how far you can believe a supplier's customer story, by comparing the tools it names with the ones that company is hiring for.
-
-As for phlo, it's still alpha. Commands and settings change between releases, so please don't build anything on it that must never break. If you'd like to see what it's like, there's [a course](/docs/learn/) that builds a lakehouse for a small shop, starting from an empty folder. It doesn't need Docker, or any background in data engineering beyond a little Python and SQL.
+As for phlo, it's still alpha. Commands and settings change between releases, so please don't build anything on it that must never break. If you'd like to see what it's like, there's [a course](/docs/learn/) that builds a lakehouse for a small shop, starting from an empty folder. It doesn't need Docker, or any background in data engineering beyond a little Python and SQL. Like the small version, it installs phlo from GitHub for now.
 
 And if you've joined these tools together yourself, tell me which part took you longest. The easiest place is [an issue on GitHub](https://github.com/phlohouse/phlo/issues).

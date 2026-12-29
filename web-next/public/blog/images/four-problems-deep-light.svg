@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="425" viewBox="0 0 440 334" role="img" font-family="Geist, Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Each problem hid the next one. The last could not be fixed inside phlo.</title>
+<rect x="0.75" y="0.75" width="438.5" height="332.5" rx="14" fill="#f7f8fa" stroke="#dde1e7" stroke-width="1.5"/>
+<rect x="20" y="20" width="400" height="54" rx="8" fill="#e6f5ec" stroke="#5fae86" stroke-width="1.5"/>
+<text x="220" y="43.6" font-size="15" fill="#1c6843" text-anchor="middle" font-weight="600">1. Three files missing from the package</text>
+<text x="220" y="61.6" font-size="13" fill="#565c66" text-anchor="middle">fixed</text>
+<path d="M220 74 L220 97" fill="none" stroke="#565c66" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,99.0 214.5,89.0 225.5,89.0" fill="#565c66"/>
+<rect x="20" y="100" width="400" height="54" rx="8" fill="#e6f5ec" stroke="#5fae86" stroke-width="1.5"/>
+<text x="220" y="123.6" font-size="15" fill="#1c6843" text-anchor="middle" font-weight="600">2. Tables created in the wrong place</text>
+<text x="220" y="141.6" font-size="13" fill="#565c66" text-anchor="middle">fixed</text>
+<path d="M220 154 L220 177" fill="none" stroke="#565c66" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,179.0 214.5,169.0 225.5,169.0" fill="#565c66"/>
+<rect x="20" y="180" width="400" height="54" rx="8" fill="#e6f5ec" stroke="#5fae86" stroke-width="1.5"/>
+<text x="220" y="203.6" font-size="15" fill="#1c6843" text-anchor="middle" font-weight="600">3. Two tools want a table called jobs</text>
+<text x="220" y="221.6" font-size="13" fill="#565c66" text-anchor="middle">fixed</text>
+<path d="M220 234 L220 257" fill="none" stroke="#565c66" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,259.0 214.5,249.0 225.5,249.0" fill="#565c66"/>
+<rect x="20" y="260" width="400" height="54" rx="8" fill="#fdeceb" stroke="#d9786f" stroke-width="1.5"/>
+<text x="220" y="283.6" font-size="15" fill="#a3322a" text-anchor="middle" font-weight="600">4. Airbyte only runs on Kubernetes</text>
+<text x="220" y="301.6" font-size="13" fill="#565c66" text-anchor="middle">phlo uses Docker Compose</text>
+</svg>

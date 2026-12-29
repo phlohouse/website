@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="512" viewBox="0 0 440 402" role="img" font-family="Geist, Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>After copying only the tables, the new scheduler thinks loaded days are missing, and loading one again doubles the table</title>
+<rect x="0.75" y="0.75" width="438.5" height="400.5" rx="14" fill="#0f1115" stroke="#2b3039" stroke-width="1.5"/>
+<text x="20" y="34" font-size="15" fill="#eceef1" text-anchor="start" font-weight="600">Before</text>
+<rect x="20" y="48" width="250" height="54" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="145" y="71.6" font-size="15" fill="#93dcb3" text-anchor="middle" font-weight="600">The scheduler says</text>
+<text x="145" y="89.6" font-size="13" fill="#aeb2ba" text-anchor="middle">Monday is loaded</text>
+<rect x="290" y="48" width="130" height="54" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="355" y="71.6" font-size="15" fill="#a9cdf8" text-anchor="middle" font-weight="600">The table</text>
+<text x="355" y="89.6" font-size="13" fill="#aeb2ba" text-anchor="middle">10 rows</text>
+<rect x="20" y="112" width="58" height="28" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="49" y="130.42" font-size="13" fill="#93dcb3" text-anchor="middle" font-weight="600">Mon</text>
+<rect x="84" y="112" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="113" y="130.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Tue</text>
+<rect x="148" y="112" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="177" y="130.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Wed</text>
+<rect x="212" y="112" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="241" y="130.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Thu</text>
+<text x="20" y="178" font-size="15" fill="#eceef1" text-anchor="start" font-weight="600">After copying the tables</text>
+<rect x="20" y="192" width="250" height="54" rx="8" fill="#331b1b" stroke="#c9625a" stroke-width="1.5"/>
+<text x="145" y="215.6" font-size="15" fill="#f7aaa3" text-anchor="middle" font-weight="600">The scheduler says</text>
+<text x="145" y="233.6" font-size="13" fill="#aeb2ba" text-anchor="middle">nothing is loaded</text>
+<rect x="290" y="192" width="130" height="54" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="355" y="215.6" font-size="15" fill="#a9cdf8" text-anchor="middle" font-weight="600">The table</text>
+<text x="355" y="233.6" font-size="13" fill="#aeb2ba" text-anchor="middle">10 rows</text>
+<rect x="20" y="256" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="49" y="274.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Mon</text>
+<rect x="84" y="256" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="113" y="274.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Tue</text>
+<rect x="148" y="256" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="177" y="274.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Wed</text>
+<rect x="212" y="256" width="58" height="28" rx="8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="241" y="274.42" font-size="13" fill="#aeb2ba" text-anchor="middle" font-weight="600">Thu</text>
+<path d="M355 246 L355 325" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="355.0,327.0 349.5,317.0 360.5,317.0" fill="#aeb2ba"/>
+<text x="20" y="316" font-size="13" fill="#aeb2ba" text-anchor="start">Someone loads Monday, because it looks missing</text>
+<rect x="290" y="328" width="130" height="54" rx="8" fill="#331b1b" stroke="#c9625a" stroke-width="1.5"/>
+<text x="355" y="351.6" font-size="15" fill="#f7aaa3" text-anchor="middle" font-weight="600">The table</text>
+<text x="355" y="369.6" font-size="13" fill="#aeb2ba" text-anchor="middle">20 rows</text>
+<rect x="20" y="328" width="250" height="54" rx="8" fill="#1b1f26" stroke="#3a404c" stroke-width="1.5"/>
+<text x="145" y="351.6" font-size="15" fill="#eceef1" text-anchor="middle" font-weight="600">The load succeeds</text>
+<text x="145" y="369.6" font-size="13" fill="#aeb2ba" text-anchor="middle">Monday is now in there twice</text>
+</svg>

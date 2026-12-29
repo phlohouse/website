@@ -1,7 +1,8 @@
 ---
 title: What people talk about, and what they run
 description: I compared what gets mentioned at data conferences with what organisations and engineers say they use.
-date: 2027-01-26
+date: 2027-02-23
+draft: true
 ---
 
 If you went to a data conference in the last two years, you heard about Iceberg. You may have come home feeling like the last person who hadn't migrated to it.

@@ -1,7 +1,8 @@
 ---
 title: Read the job ads
 description: I checked what suppliers say companies run against what those companies are hiring for.
-date: 2027-01-12
+date: 2027-02-09
+draft: true
 ---
 
 Try to find out how another company runs its data. You search for its name and "data platform", and near the top is a supplier's customer story. There's a photo of the head of data, a quote about unlocking something, and a number that went up by 300%. Often there's no date, and nothing to tell you whether any of it is still running.

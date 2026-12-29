@@ -105,7 +105,90 @@ def the_same_code() -> Diagram:
     return d
 
 
-for draw in (eleven_services, warehouse_and_lakehouse, a_night_of_orders, the_same_code):
+def three_sizes() -> Diagram:
+    d = Diagram("What a puddle, a pond and a lake are made of")
+    sizes = [("Puddle", "one person", "green"), ("Pond", "a small team", "blue"), ("Lake", "many people", "violet")]
+    rows = [
+        ("Tables", ("DuckLake", "DuckLake", "Iceberg")),
+        ("Files", ("a folder", "SeaweedFS", "MinIO")),
+        ("Table list", ("SQLite", "PostgreSQL", "Nessie")),
+        ("Queries", ("DuckDB", "DuckDB", "Trino")),
+        ("Jobs", ("DBOS", "DBOS", "Dagster")),
+        ("Docker", ("no", "yes", "yes")),
+    ]
+    for column, (name, who, tone) in enumerate(sizes):
+        x = 98 + column * 110
+        d.text(x + 51, 32, name, size=15, color=TONES[tone][2], bold=True, anchor="middle")
+        d.text(x + 51, 50, who, size=12, anchor="middle")
+        for n, (_, parts) in enumerate(rows):
+            d.box(x, 64 + n * 44, 102, 36, parts[column], tone=tone, size=14)
+    for n, (job, _) in enumerate(rows):
+        d.text(20, 87 + n * 44, job, size=14)
+    return d
+
+
+def a_doubled_table() -> Diagram:
+    d = Diagram("After copying only the tables, the new scheduler thinks loaded days are missing, and loading one again doubles the table")
+    for y, name, tone, note, rows in (
+        (20, "Before", "green", "Monday is loaded", "10 rows"),
+        (164, "After copying the tables", "red", "nothing is loaded", "10 rows"),
+    ):
+        d.heading(y + 14, name)
+        d.box(20, y + 28, 250, 54, "The scheduler says", note, tone=tone)
+        d.box(290, y + 28, 130, 54, "The table", rows, tone="blue")
+        for n, day in enumerate(("Mon", "Tue", "Wed", "Thu")):
+            done = tone == "green" and n < 1
+            d.box(20 + n * 64, y + 92, 58, 28, day, tone="green" if done else "ghost", dashed=not done, size=13)
+    d.path((355, 246), (355, 325))
+    d.text(20, 316, "Someone loads Monday, because it looks missing", size=13)
+    d.box(290, 328, 130, 54, "The table", "20 rows", tone="red")
+    d.box(20, 328, 250, 54, "The load succeeds", "Monday is now in there twice")
+    return d
+
+
+def the_wrong_table() -> Diagram:
+    d = Diagram("The next model read the published table instead of the private copy, so the checks passed on yesterday's rows")
+    d.box(20, 20, 190, 54, "Tonight's load", "writes new rows", tone="violet")
+    d.path((115, 74), (115, 101))
+    d.box(20, 104, 190, 54, "Private copy", "tonight's rows", tone="green")
+    d.box(230, 104, 190, 54, "Published table", "yesterday's rows", tone="amber")
+    d.path((115, 158), (115, 209), dashed=True)
+    d.text(125, 184, "should read", size=13)
+    d.path((325, 158), (325, 209), tone="red")
+    d.text(335, 184, "did read", size=13, color=TONES["red"][2])
+    d.box(20, 212, 400, 54, "The next model", "built from yesterday's rows", tone="red")
+    d.path((220, 266), (220, 293))
+    d.box(20, 296, 400, 54, "Checks pass, run is published", "nothing looks wrong", tone="plain")
+    return d
+
+
+def four_problems_deep() -> Diagram:
+    d = Diagram("Each problem hid the next one. The last could not be fixed inside phlo.")
+    steps = [
+        ("Three files missing from the package", "fixed", "green"),
+        ("Tables created in the wrong place", "fixed", "green"),
+        ("Two tools want a table called jobs", "fixed", "green"),
+        ("Airbyte only runs on Kubernetes", "phlo uses Docker Compose", "red"),
+    ]
+    for n, (problem, note, tone) in enumerate(steps):
+        y = 20 + n * 80
+        d.box(20, y, 400, 54, f"{n + 1}. {problem}", note, tone=tone)
+        if n < 3:
+            d.path((220, y + 54), (220, y + 77))
+    return d
+
+
+DIAGRAMS = (
+    eleven_services,
+    warehouse_and_lakehouse,
+    a_night_of_orders,
+    the_same_code,
+    three_sizes,
+    a_doubled_table,
+    the_wrong_table,
+    four_problems_deep,
+)
+for draw in DIAGRAMS:
     svg = draw().render()
     name = draw.__name__.replace("_", "-")
     for file, content in ((f"{name}.svg", svg), (f"{name}-light.svg", for_light_theme(svg))):

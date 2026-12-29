@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="433" viewBox="0 0 440 340" role="img" font-family="Geist, Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>What a puddle, a pond and a lake are made of</title>
+<rect x="0.75" y="0.75" width="438.5" height="338.5" rx="14" fill="#0f1115" stroke="#2b3039" stroke-width="1.5"/>
+<text x="149" y="32" font-size="15" fill="#93dcb3" text-anchor="middle" font-weight="600">Puddle</text>
+<text x="149" y="50" font-size="12" fill="#aeb2ba" text-anchor="middle">one person</text>
+<rect x="98" y="64" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="86.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DuckLake</text>
+<rect x="98" y="108" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="130.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">a folder</text>
+<rect x="98" y="152" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="174.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">SQLite</text>
+<rect x="98" y="196" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="218.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DuckDB</text>
+<rect x="98" y="240" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="262.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DBOS</text>
+<rect x="98" y="284" width="102" height="36" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="149" y="306.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">no</text>
+<text x="259" y="32" font-size="15" fill="#a9cdf8" text-anchor="middle" font-weight="600">Pond</text>
+<text x="259" y="50" font-size="12" fill="#aeb2ba" text-anchor="middle">a small team</text>
+<rect x="208" y="64" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="86.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">DuckLake</text>
+<rect x="208" y="108" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="130.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">SeaweedFS</text>
+<rect x="208" y="152" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="174.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">PostgreSQL</text>
+<rect x="208" y="196" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="218.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">DuckDB</text>
+<rect x="208" y="240" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="262.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">DBOS</text>
+<rect x="208" y="284" width="102" height="36" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="259" y="306.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">yes</text>
+<text x="369" y="32" font-size="15" fill="#c9bbf7" text-anchor="middle" font-weight="600">Lake</text>
+<text x="369" y="50" font-size="12" fill="#aeb2ba" text-anchor="middle">many people</text>
+<rect x="318" y="64" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="86.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Iceberg</text>
+<rect x="318" y="108" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="130.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">MinIO</text>
+<rect x="318" y="152" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="174.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Nessie</text>
+<rect x="318" y="196" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="218.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Trino</text>
+<rect x="318" y="240" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="262.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Dagster</text>
+<rect x="318" y="284" width="102" height="36" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="369" y="306.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">yes</text>
+<text x="20" y="87" font-size="14" fill="#aeb2ba" text-anchor="start">Tables</text>
+<text x="20" y="131" font-size="14" fill="#aeb2ba" text-anchor="start">Files</text>
+<text x="20" y="175" font-size="14" fill="#aeb2ba" text-anchor="start">Table list</text>
+<text x="20" y="219" font-size="14" fill="#aeb2ba" text-anchor="start">Queries</text>
+<text x="20" y="263" font-size="14" fill="#aeb2ba" text-anchor="start">Jobs</text>
+<text x="20" y="307" font-size="14" fill="#aeb2ba" text-anchor="start">Docker</text>
+</svg>

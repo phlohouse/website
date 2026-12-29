@@ -1,7 +1,8 @@
 ---
 title: I measured whose website I'd read
 description: My favourite finding, that company size decides the data platform, fell apart when I checked where each story came from.
-date: 2027-01-19
+date: 2027-02-16
+draft: true
 ---
 
 The stacks page on this site had a chart that said small companies pick Snowflake and large ones pick Databricks. It was the first finding on the page, and it's the kind of thing you can repeat in a meeting without anybody asking a follow-up question.
