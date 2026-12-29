@@ -1,5 +1,5 @@
 ---
-name: Phlo
+name: phlo
 description: Clear, fluid, exact visual system for a Python lakehouse framework.
 colors:
   ink: "#0F172A"
@@ -114,13 +114,13 @@ components:
     padding: "24px"
 ---
 
-# Design System: Phlo
+# Design System: phlo
 
 ## 1. Overview
 
 **Creative North Star: "The Flow-Spec Sheet"**
 
-Phlo should feel like a precise technical spec sheet that has learned how to move. The system is bright, quiet, and exact at rest, then uses vivid ribbon colors to explain relationships: branch, check, transform, publish. The dominant impression is not decoration, it is controlled flow.
+phlo should feel like a precise technical spec sheet that has learned how to move. The system is bright, quiet, and exact at rest, then uses vivid ribbon colors to explain relationships: branch, check, transform, publish. The dominant impression is not decoration, it is controlled flow.
 
 This is a brand surface for a developer tool, so the interface must communicate before it transacts. Product artifacts carry the story: code windows, branch labels, status badges, lineage connectors, and open lakehouse stack logos. The surrounding visual system stays clean enough that those artifacts feel trustworthy.
 
@@ -184,13 +184,13 @@ The palette is a full product-brand spectrum: blue for trust and primary action,
 
 ### Named Rules
 
-**The Brand Font Rule.** Instrument Sans is the display voice because it is part of the Phlo brand board. Do not replace it with editorial serifs, gothic display type, or italic-heavy headline systems.
+**The Brand Font Rule.** Instrument Sans is the display voice because it is part of the phlo brand board. Do not replace it with editorial serifs, gothic display type, or italic-heavy headline systems.
 
 **The Mono Means Literal Rule.** Monospace is only for code, commands, branches, and machine labels. It is not a generic way to say "technical."
 
 ## 4. Elevation
 
-Phlo uses a hybrid of tonal layering and soft elevation. Cards and diagrams sit on clean surfaces with fine blueprint borders, while important product artifacts such as code windows and active cards receive broad, cool shadows. Shadows should feel ambient and optical, not heavy or app-like.
+phlo uses a hybrid of tonal layering and soft elevation. Cards and diagrams sit on clean surfaces with fine blueprint borders, while important product artifacts such as code windows and active cards receive broad, cool shadows. Shadows should feel ambient and optical, not heavy or app-like.
 
 ### Shadow Vocabulary
 
@@ -236,7 +236,7 @@ Phlo uses a hybrid of tonal layering and soft elevation. Cards and diagrams sit 
 
 - **Style:** Header navigation is quiet and compact: `13px` semibold text, Ink Navy at reduced opacity, generous horizontal gaps.
 - **Hover / Active:** Hover returns text to full Ink Navy. Active page state should use Lakehouse Blue plus a subtle underline or dot, not a filled pill.
-- **Mobile:** Collapse into a compact menu only when navigation cannot fit. Preserve the Phlo mark and primary CTA.
+- **Mobile:** Collapse into a compact menu only when navigation cannot fit. Preserve the phlo mark and primary CTA.
 
 ### Code Windows
 
@@ -256,7 +256,7 @@ Phlo uses a hybrid of tonal layering and soft elevation. Cards and diagrams sit 
 ### Do:
 
 - **Do** use Instrument Sans for display headings and Inter for body text.
-- **Do** use the real Phlo logo asset or a faithful vector from the brand board.
+- **Do** use the real phlo logo asset or a faithful vector from the brand board.
 - **Do** keep large surfaces bright, cool, and readable.
 - **Do** use blue, teal, green, and amber only when each color maps to action, flow, validation, or publish.
 - **Do** use code samples, branch labels, checks, lineage, and stack logos as the core visual material.
@@ -266,9 +266,9 @@ Phlo uses a hybrid of tonal layering and soft elevation. Cards and diagrams sit 
 
 ### Don't:
 
-- **Don't** make Phlo look like a generic AI SaaS template: no decorative gradient blobs, oversized icon-card grids, vague startup copy, or ornamental polish that does not explain the product.
-- **Don't** make Phlo look over-editorial: no magazine-serif identity, gothic display type, broadsheet composition, or italic-heavy headings.
-- **Don't** make Phlo look like internal developer tooling: no dense terminal-first darkness, monochrome dashboards, or technical austerity that hides the warmth and motion of the brand.
+- **Don't** make phlo look like a generic AI SaaS template: no decorative gradient blobs, oversized icon-card grids, vague startup copy, or ornamental polish that does not explain the product.
+- **Don't** make phlo look over-editorial: no magazine-serif identity, gothic display type, broadsheet composition, or italic-heavy headings.
+- **Don't** make phlo look like internal developer tooling: no dense terminal-first darkness, monochrome dashboards, or technical austerity that hides the warmth and motion of the brand.
 - **Don't** let decorative flow lines cross or reduce the readability of important text.
 - **Don't** use gradient text.
 - **Don't** use glassmorphism as a default card treatment.

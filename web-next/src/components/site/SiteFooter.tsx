@@ -1,7 +1,7 @@
 const LINKS: Array<[string, string]> = [
   ['Home', '/'],
   ['Get started', '/get-started'],
-  ['Plugins', '/plugins'],
+  ['Tools', '/plugins'],
   ['Observatory', '/observatory'],
   ['Examples', '/examples'],
   ['Stacks', '/stacks'],
