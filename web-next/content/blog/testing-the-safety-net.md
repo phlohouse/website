@@ -58,4 +58,4 @@ It should take an afternoon. I'd start with the first one, because it needs no t
 
 The person opening the report at seven doesn't know any of this machinery exists. They'll only find out about it on the morning it doesn't work.
 
-The docs [explain how phlo does it now](/docs/concepts/write-audit-publish/). The fixes are in the version on GitHub and will be in the next release. Version 0.20 doesn't have them.
+The docs [explain how phlo does it now](/docs/concepts/write-audit-publish/). The fixes are in version 0.21. If you're on 0.20 and using this, upgrade.

@@ -2,7 +2,6 @@
 title: A lakehouse for one person
 description: My framework's default setup starts a small fleet of services. I wanted to know how much of it one person needs.
 date: 2027-02-02
-draft: true
 ---
 
 Say you have a CSV, and you'd like it to be a table. You'd like it loaded again tomorrow without you, and you'd like to be told if tomorrow's is broken. That's the whole request. It's one person, one laptop and one file.
@@ -53,7 +52,7 @@ The code that loads and checks your data is the same on all three, and one comma
 
 It took me an embarrassingly long time to get here. I'd been building for the companies in the conference talks, and then trying it out on my own laptop, on my own, with a CSV.
 
-If you want to try a puddle, the [guide](/docs/guides/run-a-puddle-or-pond/) starts with three commands. I had them timed on a fast, empty cloud machine for this post. The install took about a minute and the first load eleven seconds, some of which was a one-off download. Allow a few minutes on yours. It isn't in a release yet, so the guide shows how to install the version on GitHub. phlo is still alpha, so use it for something you can afford to load twice.
+If you want to try a puddle, the [guide](/docs/guides/run-a-puddle-or-pond/) starts with three commands. I had them timed on a fast, empty cloud machine for this post. The install took about a minute and the first load eleven seconds, some of which was a one-off download. Allow a few minutes on yours. You need version 0.21 or later. phlo is still alpha, so use it for something you can afford to load twice.
 
 If you have a budget and a couple of colleagues, a warehouse you pay for is probably less work than any of this. But if you're about to set up a platform for a team of one, whichever tools you had in mind, write down what each service is for. If the answer is "for when there are more of us", leave it out until there are.
 
