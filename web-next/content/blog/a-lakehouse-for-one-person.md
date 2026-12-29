@@ -1,6 +1,6 @@
 ---
 title: A lakehouse for one person
-description: My framework's default setup starts a small fleet of services. I wanted to know how much of it one person needs.
+description: My framework's default setup used to start a small fleet of services. I wanted to know how much of it one person needs.
 date: 2027-02-02
 ---
 
@@ -48,7 +48,7 @@ You do give things up.
 
 The three sizes needed names. "Small", "team" and "production" were the obvious ones, but "production" is a claim about how carefully you run something, and I couldn't promise that on anyone's behalf. They're called puddle, pond and lake. A puddle is one person on one machine. A pond is a small team sharing one. A lake is what I'd built in the first place.
 
-The code that loads and checks your data is the same on all three, and one command moves a project, with its tables, from one to another. That mattered more to me than any of the measurements. The usual argument for starting big is that you'll need it later and moving will be painful. If moving is a command, you can start with what you need this week.[^1]
+The code that loads and checks your data is the same on all three, and one command moves a project, with its tables, from one to another. That mattered more to me than any of the measurements. The usual argument for starting big is that you'll need it later and moving will be painful. If moving is a command, you can start with what you need this week.[^1] So a puddle is now what you get unless you ask for something bigger.
 
 It took me an embarrassingly long time to get here. I'd been building for the companies in the conference talks, and then trying it out on my own laptop, on my own, with a CSV.
 
