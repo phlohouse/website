@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="573" viewBox="0 0 440 450" role="img" font-family="Geist, Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>A warehouse has one way to its tables. A lakehouse keeps files that several tools can read.</title>
+<rect x="0.75" y="0.75" width="438.5" height="448.5" rx="14" fill="#0f1115" stroke="#2b3039" stroke-width="1.5"/>
+<text x="20" y="34" font-size="15" fill="#eceef1" text-anchor="start" font-weight="600">Warehouse</text>
+<text x="420" y="34" font-size="13" fill="#aeb2ba" text-anchor="end">one product, one way in</text>
+<rect x="20" y="46" width="400" height="130" rx="8" fill="#1b1f26" stroke="#3a404c" stroke-width="1.5"/>
+<rect x="34" y="60" width="372" height="40" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="220" y="84.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Its own query engine</text>
+<path d="M220 100 L220 119" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,121.0 214.5,111.0 225.5,111.0" fill="#aeb2ba"/>
+<rect x="34" y="122" width="372" height="40" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="220" y="146.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">Tables in its own storage</text>
+<text x="20" y="214" font-size="15" fill="#eceef1" text-anchor="start" font-weight="600">Lakehouse</text>
+<text x="420" y="214" font-size="13" fill="#aeb2ba" text-anchor="end">files that many tools can read</text>
+<rect x="20" y="226" width="400" height="204" rx="8" fill="#1b1f26" stroke="#3a404c" stroke-width="1.5"/>
+<rect x="34" y="240" width="120" height="40" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="94" y="264.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Trino</text>
+<path d="M94 280 L94 299" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="94.0,301.0 88.5,291.0 99.5,291.0" fill="#aeb2ba"/>
+<rect x="160" y="240" width="120" height="40" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="220" y="264.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">DuckDB</text>
+<path d="M220 280 L220 299" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,301.0 214.5,291.0 225.5,291.0" fill="#aeb2ba"/>
+<rect x="286" y="240" width="120" height="40" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="346" y="264.76" font-size="14" fill="#c9bbf7" text-anchor="middle" font-weight="600">Spark</text>
+<path d="M346 280 L346 299" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="346.0,301.0 340.5,291.0 351.5,291.0" fill="#aeb2ba"/>
+<rect x="34" y="302" width="372" height="50" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="220" y="323.6" font-size="15" fill="#93dcb3" text-anchor="middle" font-weight="600">A record of the tables</text>
+<text x="220" y="341.6" font-size="13" fill="#aeb2ba" text-anchor="middle">which files belong to which table</text>
+<path d="M220 352 L220 367" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="220.0,369.0 214.5,359.0 225.5,359.0" fill="#aeb2ba"/>
+<rect x="34" y="370" width="88" height="46" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="78" y="397.42" font-size="13" fill="#a9cdf8" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">file</text>
+<rect x="128" y="370" width="88" height="46" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="172" y="397.42" font-size="13" fill="#a9cdf8" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">file</text>
+<rect x="222" y="370" width="88" height="46" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="266" y="397.42" font-size="13" fill="#a9cdf8" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">file</text>
+<rect x="316" y="370" width="88" height="46" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="360" y="397.42" font-size="13" fill="#a9cdf8" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">file</text>
+</svg>

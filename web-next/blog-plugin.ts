@@ -76,7 +76,7 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 function feed(posts: Post[]): string {
   const items = posts.map((post) => {
     const url = `${SITE}/blog/${post.slug}/`
-    const html = post.html.replaceAll('href="/', `href="${SITE}/`).replaceAll('href="#', `href="${url}#`)
+    const html = post.html.replaceAll('href="/', `href="${SITE}/`).replaceAll('src="/', `src="${SITE}/`).replaceAll('href="#', `href="${url}#`)
     return `<item><title>${escape(post.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escape(html)}</description></item>`
   })
   return `<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>phlo blog</title><link>${SITE}/blog/</link><description>Notes on building a lakehouse, and on how other people build theirs.</description><language>en-GB</language>${items.join('')}</channel></rss>\n`

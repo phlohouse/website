@@ -6,6 +6,8 @@ date: 2027-01-05
 
 In October 2025 I started a data platform. The first commit described eleven services, six of which were there to copy data from one place to another. Four days later there were twenty-one. There was something to run jobs on a timetable, something to draw charts, a catalogue of the data with its own search engine, and two kinds of database.
 
+![The services grouped by job. On 7 October 2025 there are eleven: two run jobs, one draws charts, two store data and six copy data. On 11 October there are twenty-one: seven copy data, and nine more are for a data catalogue.](/blog/images/eleven-services.svg)
+
 I've been working on it ever since, and it has turned into something other people could use. This is the first post here, so I'll explain what it is, and what I plan to write about.
 
 ---
@@ -13,6 +15,8 @@ I've been working on it ever since, and it has turned into something other peopl
 It's called phlo, and it's an open-source framework for building a lakehouse in Python.
 
 "Lakehouse" is an awkward word for a fairly simple idea. A data warehouse usually keeps your tables inside one product, and you go through that product to use them. A lakehouse keeps them as ordinary files, in storage you control and in an open format, plus a record of which files make up each table, so that rows can be added and changed safely. Different tools can read the same tables, and if you change the one you query with, the data can stay where it is.
+
+![A warehouse is one product, with its own query engine over tables in its own storage. In a lakehouse, Trino, DuckDB and Spark all read the same files, through a record of which files belong to which table.](/blog/images/warehouse-and-lakehouse.svg)
 
 The catch is that you have to assemble it. Something has to load the data, check it, store it, keep a list of the tables, answer queries, and run the whole lot again tomorrow morning. There are good open-source tools for every one of those jobs. Each was written by people who couldn't know which of the others you'd pick, so joining them up is left to you.
 
@@ -24,6 +28,8 @@ Say a shop exports its orders every night, and you want them in a table by the m
 
 With phlo you write a Python function that reads the export, and a short description of what a good row looks like: every order has a number, and no amount is negative. phlo runs the function each day and checks the rows before it writes any of them. If one is wrong, the run stops, tells you which rule was broken, and leaves the table as it was. If you load the same day twice, you don't get the orders twice. After that you write SQL to turn the orders into whatever people want to look at.
 
+![Two nights of orders. When every row passes the check, the orders are added to the table. When one amount is below 0, the run stops and the table is unchanged.](/blog/images/a-night-of-orders.svg)
+
 The function doesn't say where the table is kept or what runs it. Those are separate packages, and you can change them without rewriting it. There are limits to that. If you change the tool that does the loading, you rewrite the loading, and SQL that works in one query engine may need changes for another.
 
 ---
@@ -33,6 +39,8 @@ The first drawing of all this had DuckDB, which runs queries, and DuckLake, whic
 Last month I added a small version, for one person on one machine, with no Docker and no servers to run. It uses DuckDB and DuckLake.
 
 So it's back where it started, with one difference. A project can begin on the small version and move to the big one later. A command copies the tables across and lists any SQL that needs changing first, and the loading code is the same on both. The small version isn't in a release yet, so for now you'd install it from GitHub.
+
+![The same loading code runs on two versions. The small one uses DuckLake, DuckDB, DBOS and a folder. The big one uses Iceberg and Nessie, Trino, Dagster and MinIO.](/blog/images/the-same-code.svg)
 
 ---
 

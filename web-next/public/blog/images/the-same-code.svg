@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="438" viewBox="0 0 440 344" role="img" font-family="Geist, Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>The same loading code runs on the small version and on the big one, with different tools underneath</title>
+<rect x="0.75" y="0.75" width="438.5" height="342.5" rx="14" fill="#0f1115" stroke="#2b3039" stroke-width="1.5"/>
+<rect x="20" y="20" width="400" height="54" rx="8" fill="#241e39" stroke="#8a74cf" stroke-width="1.5"/>
+<text x="220" y="43.6" font-size="15" fill="#c9bbf7" text-anchor="middle" font-weight="600">Your loading code</text>
+<text x="220" y="61.6" font-size="13" fill="#aeb2ba" text-anchor="middle">the same on both</text>
+<path d="M187 74 L187 97" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="187.0,99.0 181.5,89.0 192.5,89.0" fill="#aeb2ba"/>
+<text x="187" y="118" font-size="15" fill="#eceef1" text-anchor="middle" font-weight="600">Small</text>
+<text x="187" y="136" font-size="12" fill="#aeb2ba" text-anchor="middle">one person, one machine</text>
+<path d="M345 74 L345 97" fill="none" stroke="#aeb2ba" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="345.0,99.0 339.5,89.0 350.5,89.0" fill="#aeb2ba"/>
+<text x="345" y="118" font-size="15" fill="#eceef1" text-anchor="middle" font-weight="600">Big</text>
+<text x="345" y="136" font-size="12" fill="#aeb2ba" text-anchor="middle">a team, with Docker</text>
+<text x="20" y="173" font-size="14" fill="#aeb2ba" text-anchor="start">Tables</text>
+<rect x="112" y="148" width="150" height="38" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="187" y="171.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DuckLake</text>
+<rect x="270" y="148" width="150" height="38" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="345" y="171.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">Iceberg, Nessie</text>
+<text x="20" y="219" font-size="14" fill="#aeb2ba" text-anchor="start">Queries</text>
+<rect x="112" y="194" width="150" height="38" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="187" y="217.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DuckDB</text>
+<rect x="270" y="194" width="150" height="38" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="345" y="217.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">Trino</text>
+<text x="20" y="265" font-size="14" fill="#aeb2ba" text-anchor="start">Schedules</text>
+<rect x="112" y="240" width="150" height="38" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="187" y="263.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">DBOS</text>
+<rect x="270" y="240" width="150" height="38" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="345" y="263.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">Dagster</text>
+<text x="20" y="311" font-size="14" fill="#aeb2ba" text-anchor="start">Files</text>
+<rect x="112" y="286" width="150" height="38" rx="8" fill="#13291f" stroke="#4fa97b" stroke-width="1.5"/>
+<text x="187" y="309.76" font-size="14" fill="#93dcb3" text-anchor="middle" font-weight="600">a folder</text>
+<rect x="270" y="286" width="150" height="38" rx="8" fill="#16283d" stroke="#5b93d6" stroke-width="1.5"/>
+<text x="345" y="309.76" font-size="14" fill="#a9cdf8" text-anchor="middle" font-weight="600">MinIO</text>
+</svg>
