@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { Marked } from 'marked'
 import markedFootnote from 'marked-footnote'
@@ -7,6 +7,8 @@ import type { Post, PostMeta } from './src/blog/types'
 
 const SITE = 'https://phlohouse.com'
 const DIR = join(import.meta.dirname, 'content/blog')
+
+const PUBLIC = join(import.meta.dirname, 'public')
 
 type Source = Post & { draft: boolean }
 
@@ -34,7 +36,7 @@ function parse(slug: string, text: string): Source {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) throw new Error(`content/blog/${slug}.md: write the date as YYYY-MM-DD, not ${fields.date}`)
   const marked = new Marked({ gfm: true }).use(markedFootnote({ prefixId: 'note-', description: 'Footnotes' }))
-  const html = (marked.parse(match[2]) as string)
+  const html = withThemes(marked.parse(match[2]) as string)
     .replaceAll('<table>', '<div class="post-table"><table>')
     .replaceAll('</table>', '</table></div>')
   const words = match[2].split(/\s+/).filter(Boolean).length
@@ -47,6 +49,15 @@ function parse(slug: string, text: string): Source {
     draft: fields.draft === 'true',
     html,
   }
+}
+
+/** A diagram with a drawing for each theme, x.svg and x-light.svg, becomes two images; the page shows the one that fits. */
+function withThemes(html: string): string {
+  return html.replace(/<img src="(\/[^"]+)\.svg"([^>]*)>/g, (image, path, rest) =>
+    existsSync(join(PUBLIC, `${path}-light.svg`))
+      ? `<img class="shot-dark" src="${path}.svg"${rest}><img class="shot-light" src="${path}-light.svg"${rest}>`
+      : image,
+  )
 }
 
 /** A post may only link to posts that are out by the time it is. */
@@ -76,7 +87,7 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 function feed(posts: Post[]): string {
   const items = posts.map((post) => {
     const url = `${SITE}/blog/${post.slug}/`
-    const html = post.html.replaceAll('href="/', `href="${SITE}/`).replaceAll('src="/', `src="${SITE}/`).replaceAll('href="#', `href="${url}#`)
+    const html = post.html.replace(/<img class="shot-dark"[^>]*>/g, '').replaceAll('href="/', `href="${SITE}/`).replaceAll('src="/', `src="${SITE}/`).replaceAll('href="#', `href="${url}#`)
     return `<item><title>${escape(post.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escape(html)}</description></item>`
   })
   return `<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>phlo blog</title><link>${SITE}/blog/</link><description>Notes on building a lakehouse, and on how other people build theirs.</description><language>en-GB</language>${items.join('')}</channel></rss>\n`

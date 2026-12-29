@@ -114,7 +114,7 @@ html,body{margin:0;background:var(--background);color:var(--foreground);font-fam
 .post th{font-weight:500;color:var(--muted-foreground);background:var(--raised)}
 .post td:not(:first-child){font-variant-numeric:tabular-nums}
 .post tbody tr:last-child td{border-bottom:0}
-.post img{display:block;width:100%;max-width:560px;height:auto;margin:1.9em auto}
+.post img{width:100%;max-width:560px;height:auto;margin:1.9em auto}.post img:not([class]){display:block}
 .post sup{line-height:0;font-size:.72em}.post sup a{text-decoration:none;padding:0 2px}
 .post .footnotes{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--text-3)}
 .post .footnotes h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

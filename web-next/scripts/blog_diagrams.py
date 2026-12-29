@@ -1,17 +1,36 @@
-"""Draw the diagrams of the blog posts, in the same look as the documentation's.
+"""Draw the diagrams of the blog posts, in the same look as the documentation's, once for each theme of the site.
 
 The canvas comes from phlo's repository: run this from web-next after building docs-site once, or set PHLO_DIR to a
 checkout. Then: python3 scripts/blog_diagrams.py
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, os.environ.get("PHLO_DIR") or str(ROOT.parent / "docs-site/.phlo-src"))
 
-from scripts.docs_diagrams.canvas import MUTED, TONES, Diagram  # noqa: E402
+from scripts.docs_diagrams.canvas import INK, MUTED, TONES, Diagram  # noqa: E402
+
+LIGHT_INK, LIGHT_MUTED = "#16181d", "#565c66"
+LIGHT_TONES = {
+    "plain": ("#ffffff", "#ccd1d9", LIGHT_INK),
+    "ghost": ("none", "#b4bac4", LIGHT_MUTED),
+    "blue": ("#e8f1fc", "#6a9fdc", "#1c5797"),
+    "green": ("#e6f5ec", "#5fae86", "#1c6843"),
+    "amber": ("#fdf2dd", "#cf9c4a", "#80540c"),
+    "red": ("#fdeceb", "#d9786f", "#a3322a"),
+    "violet": ("#f0ecfc", "#9b86da", "#5a41aa"),
+}
+LIGHT = {INK: LIGHT_INK, MUTED: LIGHT_MUTED, "#0f1115": "#f7f8fa", "#2b3039": "#dde1e7"}
+for tone, colors in TONES.items():
+    LIGHT |= {dark: light for dark, light in zip(colors, LIGHT_TONES[tone]) if dark != "none"}
+
+
+def for_light_theme(svg: str) -> str:
+    return re.sub(r"#[0-9a-f]{6}\b", lambda color: LIGHT[color[0]], svg)
 
 
 def eleven_services() -> Diagram:
@@ -87,6 +106,8 @@ def the_same_code() -> Diagram:
 
 
 for draw in (eleven_services, warehouse_and_lakehouse, a_night_of_orders, the_same_code):
-    path = ROOT / "public/blog/images" / f"{draw.__name__.replace('_', '-')}.svg"
-    path.write_text(draw().render(), encoding="utf-8")
-    print(path.relative_to(ROOT))
+    svg = draw().render()
+    name = draw.__name__.replace("_", "-")
+    for file, content in ((f"{name}.svg", svg), (f"{name}-light.svg", for_light_theme(svg))):
+        (ROOT / "public/blog/images" / file).write_text(content, encoding="utf-8")
+        print(file)
