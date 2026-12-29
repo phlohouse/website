@@ -1,7 +1,7 @@
 ---
 title: The safety net was reading the wrong table
 description: I built a feature to stop bad data reaching anyone. Then I tested it properly.
-date: 2027-01-26
+date: 2027-02-02
 draft: true
 ---
 

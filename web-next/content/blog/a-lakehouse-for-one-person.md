@@ -1,7 +1,7 @@
 ---
 title: A lakehouse for one person
 description: My framework's default setup used to start a small fleet of services. I wanted to know how much of it one person needs.
-date: 2027-02-02
+date: 2027-02-09
 draft: true
 ---
 
