@@ -6,11 +6,11 @@ brand
 
 ## Users
 
-Phlo is for data engineers, analytics engineers, platform teams, and technical founders who build lakehouse pipelines in Python. They are evaluating whether Phlo feels credible enough to trust with production data workflows, and whether it will fit their existing open data stack.
+Phlo is for data engineers, analytics engineers, platform teams, and technical founders who build lakehouse pipelines in Python. They are evaluating whether Phlo feels credible enough to trust with production data pipelines, and whether it will fit their existing open data stack.
 
 ## Product Purpose
 
-Phlo is the Python framework for building reliable, scalable data lakehouse applications. The website should explain that Phlo brings software-engineering discipline to lakehouse workflows: branching, quality checks, schema compatibility, lineage, promotion, and open-format interoperability.
+Phlo is the Python framework for building reliable, scalable data lakehouse applications. The website should explain that Phlo brings software-engineering discipline to lakehouse pipelines: branching, quality checks, schema compatibility, lineage, promotion, and open-format interoperability.
 
 Success means a technical visitor quickly understands what Phlo is, trusts the engineering taste behind it, and has a clear next step: read the docs, try the CLI, or inspect the project on GitHub.
 

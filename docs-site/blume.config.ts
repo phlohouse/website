@@ -18,6 +18,8 @@ const moved = {
   '/learn/10-incidents-and-debugging': '/learn/when-the-data-goes-wrong',
   '/learn/11-performance-and-cost': '/concepts/how-a-query-runs',
   '/learn/12-extending-phlo': '/guides/write-a-plugin',
+  '/concepts/governance-and-datasets': '/concepts/governance-and-data-products',
+  '/guides/govern-a-dataset': '/guides/govern-a-data-product',
   '/guides/deliver-exports': '/guides/export-files',
   '/guides/develop-natively': '/guides/test-a-project',
   '/guides/example-lakehouses': '/guides/choose-your-stack',
@@ -65,7 +67,7 @@ export default defineConfig({
     llmsTxt: {
       details: [
         'phlo is a Python framework for building a lakehouse: ingestion, quality and transformation assets are decorated Python functions, and the `phlo` CLI generates and runs the stack. It is alpha software.',
-        'Create a project with `uvx --python 3.14 --from "phlo[defaults]" phlo init my-project` (Python 3.12 to 3.14, Docker or Podman), then run commands in it with `uv run phlo`.',
+        'Create a project with `uvx --python 3.14 --from "phlo[defaults] @ git+https://github.com/phlohouse/phlo" phlo init my-project` (Python 3.12 to 3.14, Docker or Podman), then run commands in it with `uv run phlo`.',
         'Every page is also plain Markdown: add `.md` to its URL.',
       ].join('\n\n'),
     },

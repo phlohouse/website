@@ -16,7 +16,7 @@
       { "slug": "shape", "title": "Modelling", "pages": ["bronze-silver-and-gold", "star-schemas", "slowly-changing-dimensions", "metrics-and-the-semantic-layer"] },
       { "slug": "trust", "title": "Trusting data", "pages": ["data-quality", "write-audit-publish", "schema-changes-and-contracts", "lineage", "freshness-and-service-levels"] },
       { "slug": "run", "title": "Running it", "pages": ["orchestration", "assets-partitions-and-schedules", "environments-and-deployment", "observability", "backups-and-recovery"] },
-      { "slug": "share", "title": "Sharing and protecting", "pages": ["ways-to-serve-data", "data-products-and-ownership", "governance-and-datasets", "privacy-and-access", "evidence-audit-and-compliance"] }
+      { "slug": "share", "title": "Sharing and protecting", "pages": ["ways-to-serve-data", "data-products-and-ownership", "governance-and-data-products", "privacy-and-access", "evidence-audit-and-compliance"] }
     ],
     "guides": [
       { "slug": "get-data-in", "title": "Get data in", "pages": ["connect-your-first-api", "ingest-data", "load-files", "data-intervals", "control-how-rows-are-written", "copy-tables-from-a-database", "load-from-kafka", "sync-fivetran-connections", "sync-airbyte-connections", "connect-warehouses"] },
@@ -24,7 +24,7 @@
       { "slug": "use", "title": "Use it", "pages": ["expose-data", "connect-tools", "define-metrics", "ask-phlo", "ask-a-model-in-sql", "use-notebooks", "export-files"] },
       { "slug": "stack", "title": "Choose what it runs on", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "move-between-stacks", "keep-tables-in-your-bucket", "keep-tables-in-clickhouse", "add-a-tool", "run-phlo-on-airflow", "run-phlo-on-dbos"] },
       { "slug": "operate", "title": "Keep it running", "pages": ["monitor-and-debug", "see-what-a-table-is-built-from", "watch-in-a-terminal", "track-an-incident", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "put-a-version-live", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo", "use-phlo-in-scripts"] },
-      { "slug": "secure", "title": "Protect it", "pages": ["secure-the-stack", "manage-secrets", "govern-a-dataset", "fill-a-data-catalogue", "collect-evidence", "retain-data"] },
+      { "slug": "secure", "title": "Protect it", "pages": ["secure-the-stack", "manage-secrets", "govern-a-data-product", "fill-a-data-catalogue", "collect-evidence", "retain-data"] },
       { "slug": "extend", "title": "Add to Phlo", "pages": ["write-a-plugin"] }
     ],
     "reference": [
