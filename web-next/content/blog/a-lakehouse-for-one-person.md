@@ -2,6 +2,7 @@
 title: A lakehouse for one person
 description: My framework's default setup used to start a small fleet of services. I wanted to know how much of it one person needs.
 date: 2027-02-02
+draft: true
 ---
 
 Say you have a CSV, and you'd like it to be a table. You'd like it loaded again tomorrow without you, and you'd like to be told if tomorrow's is broken. That's the whole request. It's one person, one laptop and one file.

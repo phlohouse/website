@@ -2,6 +2,7 @@
 title: The safety net was reading the wrong table
 description: I built a feature to stop bad data reaching anyone. Then I tested it properly.
 date: 2027-01-26
+draft: true
 ---
 
 A shop's data loads overnight. The orders arrive. The items in those orders don't, because somebody typed a quantity of -1 and a check stopped the load, which is what the check is for. At seven in the morning someone opens a report. Yesterday has orders with nothing in them.
