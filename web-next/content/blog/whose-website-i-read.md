@@ -4,9 +4,9 @@ description: My favourite finding, that company size decides the data platform, 
 date: 2027-01-05
 ---
 
-In December this site told you that small companies pick Snowflake and large ones pick Databricks. There was a chart. It was the first finding on the page, because it was the one I liked best, and it's the kind of thing you can repeat in a meeting without anybody asking a follow-up question.
+The stacks page on this site had a chart that said small companies pick Snowflake and large ones pick Databricks. It was the first finding on the page, and it's the kind of thing you can repeat in a meeting without anybody asking a follow-up question.
 
-I've taken it down. The numbers were right, but they weren't measuring what I said they were.
+It isn't there any more. The numbers were right, but they weren't measuring what the page said they were.
 
 ---
 
@@ -54,13 +54,13 @@ There are more at the other sizes, described by their own engineers or their job
 
 The Databricks slope has gone. Spark, which was supposed to be the big companies' tool, is named least often by the biggest of the three. These are small groups, so I wouldn't build a new theory on that either.
 
-There is one outside check, the 2025 Stack Overflow survey, which asks developers what they worked with in the past year and how big their employer is. Databricks goes from 1.3% at companies with fewer than 20 people to 6.9% at companies with 10,000 or more. In December I wrote that developer surveys showed the same pattern. Snowflake goes from 2.1% to 6.2%, so it is commoner at big companies too, which is not what my chart said. Databricks does climb faster, from a little behind Snowflake to a little ahead, so size may matter somewhat. It's nothing like the gap I drew.
+There is one outside check, the 2025 Stack Overflow survey, which asks developers what they worked with in the past year and how big their employer is. Databricks goes from 1.3% at companies with fewer than 20 people to 6.9% at companies with 10,000 or more. The page said that developer surveys showed the same pattern. Snowflake goes from 2.1% to 6.2%, so it is commoner at big companies too, which is not what my chart said. Databricks does climb faster, from a little behind Snowflake to a little ahead, so size may matter somewhat. It's nothing like the gap in the chart.
 
 ---
 
-What annoys me is that I knew. The page the chart was on already said that teams that build write about it, and teams that buy show up in the seller's case study. I had written the warning down, and then put a finding above it that ignored it.
+What annoys me is that the warning was already there. The page the chart was on said that teams that build write about it, and teams that buy show up in the seller's case study. The finding above it took no notice.
 
-I think that's how it usually goes. A caveat at the bottom of the page feels like dealing with the problem. It tells the reader to be careful, and the author gets to carry on. The only thing that would have caught this was redrawing the chart without the rows I'd warned about, which took a few minutes.
+I think that's how it usually goes. A caveat at the bottom of the page feels like dealing with the problem. It tells the reader to be careful, and the author gets to carry on. The only thing that would have caught this was redrawing the chart without the rows the page warned about, which took a few minutes.
 
 So that's the thing I'd pass on. If you have a chart you're proud of, and its rows came from more than one place, count them by where they came from before you count them by anything else. If one end of your chart is mostly one source, you may have a chart of your sources.
 
@@ -70,9 +70,9 @@ It works on other people's charts too. When a report tells you what companies of
 
 Some of the list survives. Among the 452 organisations described by anyone other than a supplier, 49% name Airflow, 30% name Spark and 26% name dbt. Fivetran, named by 19% of all 858, is named by 5% of these. These lean towards companies with engineering blogs and data jobs to advertise, so they aren't a picture of everybody. But at least I know which way they lean.
 
-I still don't know what small companies run. I'd guess that plenty of them do buy a warehouse and a loading tool, and that Fivetran's customer stories are perfectly accurate about the people in them. I only know that I can't show it with this list, and that I said I could.
+I still don't know what small companies run. I'd guess that plenty of them do buy a warehouse and a loading tool, and that Fivetran's customer stories are perfectly accurate about the people in them. I only know that I can't show it with this list.
 
-If you were in a meeting where somebody repeated it, I'm sorry. You can tell them the follow-up question is "who wrote it down?"
+If somebody does repeat it in a meeting, the follow-up question is "who wrote it down?"
 
 The [table](/stacks/table/) is on this site, with a link to the source of every row and a filter for who wrote it.
 
