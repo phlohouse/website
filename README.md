@@ -41,6 +41,19 @@ PHLO_DIR=../../phlo npm run dev              # preview a local phlo checkout
 
 Agents get `/llms.txt`, `/llms-full.txt`, a `.md` copy of every docs page and `/skill.md`.
 
+## Blog
+
+Posts are the Markdown files in `web-next/content/blog`. The file name is the address, and each file starts with a title, a description and a date.
+
+A post comes out on its date, when the site rebuilds in the morning, unless it says `draft: true`. To see every post before then:
+
+```bash
+cd web-next
+BLOG_PREVIEW=1 npm run dev
+```
+
+After adding a post or changing a title, draw the picture that LinkedIn and X show beside its link with `node scripts/share_images.mjs`.
+
 ## Stacks page data
 
 `web-next/src/data/stacks.json` holds the hand-researched organisations. `stacks-extra.json` (more organisations, and the tools each one's current job ads name) and `stacks-signals.json` (job-ad check, Hacker News hiring trends, Stack Overflow survey, migrations) are built from the stacks research DuckDB:

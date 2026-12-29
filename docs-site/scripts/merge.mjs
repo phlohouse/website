@@ -1,5 +1,5 @@
 // Lays the built docs into the website's output. /docs stays the designed landing page and everything under it is Blume's.
-import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -31,7 +31,9 @@ for (const [from, to] of Object.entries(moved)) {
 const sitemap = join(web, 'sitemap-0.xml')
 const map = existsSync(sitemap) ? sitemap : join(web, 'sitemap.xml')
 if (existsSync(map)) {
-  const pages = ['', '/get-started', '/plugins', '/observatory', '/examples', '/stacks', '/docs']
+  const blog = join(web, 'blog')
+  const posts = readdirSync(blog, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(blog, d.name, 'index.html')))
+  const pages = ['', '/get-started', '/plugins', '/observatory', '/examples', '/stacks', '/docs', ...(posts.length ? ['/blog/', ...posts.map((d) => `/blog/${d.name}/`)] : [])]
   const xml = readFileSync(map, 'utf8')
   const extra = pages
     .filter((p) => !xml.includes(`<loc>https://phlohouse.com${p || '/'}</loc>`))

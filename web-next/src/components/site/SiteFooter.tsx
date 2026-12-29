@@ -1,3 +1,5 @@
+import posts from 'virtual:blog-index'
+
 const LINKS: Array<[string, string]> = [
   ['Home', '/'],
   ['Get started', '/get-started'],
@@ -5,6 +7,7 @@ const LINKS: Array<[string, string]> = [
   ['Observatory', '/observatory'],
   ['Examples', '/examples'],
   ['Stacks', '/stacks'],
+  ...(posts.length ? [['Blog', '/blog/'] as [string, string]] : []),
   ['Docs', '/docs'],
   ['GitHub', 'https://github.com/phlohouse/phlo'],
   ['phlo-transform', 'https://github.com/phlohouse/phlo-transform'],

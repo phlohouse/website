@@ -418,10 +418,15 @@ function summarise(rows: Row[]) {
   const recent = years.filter((y) => y.year >= 2024).reduce((a, y) => a + y.total, 0)
   const firstHandRecent = years.filter((y) => y.year >= 2024).reduce((a, y) => a + y.by[0], 0)
   const lakeShares = platformBySize.map((b) => pct(b.parts[4].n, b.total))
+  const fromVendor = (band: number) => sized[band].idx.filter((j) => rows[j].evidence === 'Vendor')
+  const databricks = (band: number) => {
+    const own = sized[band].idx.filter((j) => rows[j].evidence !== 'Vendor')
+    return pct(own.filter((j) => rows[j].platform === 'Databricks').length, own.length)
+  }
   const say = {
-    platform: `${lead(first).label} is the most common centre for organisations under 500 staff (${pct(lead(first).n, first.total)}%), and ${lead(last).label} for those with 20,000 or more (${pct(lead(last).n, last.total)}%). Organisations that run their own open lake make up ${Math.min(...lakeShares)}% to ${Math.max(...lakeShares)}% of each band.`,
+    platform: `${lead(first).label} is the most common centre for organisations under 500 staff (${pct(lead(first).n, first.total)}%), and ${lead(last).label} for those with 20,000 or more (${pct(lead(last).n, last.total)}%). Organisations that run their own open lake make up ${Math.min(...lakeShares)}% to ${Math.max(...lakeShares)}% of each band. Read this with care: suppliers wrote about ${fromVendor(0).length} of the ${first.total} small organisations, mostly their own customers. Without suppliers' stories, Databricks is at ${databricks(1)}%, ${databricks(2)}% and ${databricks(3)}% in the three bands from 500 staff up.`,
     typical: typicalSay(typical),
-    heat: `Fivetran is named by ${fiv[0].share}% of organisations under 500 staff and ${fiv[3].share}% of the largest. Spark goes the other way, from ${spk[0].share}% to ${spk[3].share}%. dbt is named by ${dbt[0].share}% of small organisations and ${dbt[3].share}% of the largest.`,
+    heat: `Fivetran is named by ${fiv[0].share}% of organisations under 500 staff and ${fiv[3].share}% of the largest. Spark goes the other way, from ${spk[0].share}% to ${spk[3].share}%. dbt is named by ${dbt[0].share}% of small organisations and ${dbt[3].share}% of the largest. Many of the small organisations come from Fivetran's own customer stories, and many of the largest from Databricks'.`,
     layers: `Spark (${named('Spark')}) and dbt (${named('dbt')}) are named more than any tool apart from the platforms themselves. Delta Lake (${named('Delta Lake')}) is named more often than Iceberg (${named('Iceberg')}), and Airflow (${named('Airflow')}) more than every other orchestrator combined.`,
     years: `${recent} of the ${dated} dated organisations (${pct(recent, dated)}%) have a source from 2024 or later, ${firstHandRecent} of them first-hand. Most of this picture is recent.`,
   }

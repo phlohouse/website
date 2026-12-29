@@ -1,14 +1,17 @@
+import posts from 'virtual:blog-index'
 import { toggleTheme } from '../../theme'
 import { Badge } from './ui'
 
-const ITEMS = [
+const ITEMS: Array<[id: string, label: string, href: string]> = [
   ['start', 'Get started', '/get-started'],
   ['plugins', 'Plugins', '/plugins'],
   ['observatory', 'Observatory', '/observatory'],
   ['examples', 'Examples', '/examples'],
   ['stacks', 'Stacks', '/stacks'],
+  // No menu entry until the first post is out.
+  ...(posts.length ? [['blog', 'Blog', '/blog/'] as [string, string, string]] : []),
   ['docs', 'Docs', '/docs'],
-] as const
+]
 
 export function SiteHeader({ current = 'home' }: { current?: string }) {
   return (

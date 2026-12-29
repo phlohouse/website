@@ -86,3 +86,36 @@ html,body{margin:0;background:var(--background);color:var(--foreground);font-fam
 
 .stacks-nav-short{display:none}.stacks-card:hover{border-color:var(--border-strong) !important}
 @media (max-width:860px){.stacks-nav-long{display:none}.stacks-nav-short{display:inline}.stacks-nav{position:static !important}}
+/* Blog */
+.blog{max-width:1400px;margin:0 auto;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;min-height:100vh}
+.blog-sheet{background:var(--card);padding:72px 56px 56px;flex:1}
+.blog-column{max-width:680px;margin:0 auto}
+.blog h1{margin:0 0 18px;font-size:40px;line-height:1.12;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.blog-lead{margin:0;font-size:18px;line-height:1.5;color:var(--muted-foreground);text-wrap:pretty}
+.blog-when{margin:0 0 14px;font-size:13px;color:var(--muted-foreground)}
+.blog-list{list-style:none;margin:40px 0 0;padding:0}
+.blog-list li{padding:28px 0;border-top:1px solid var(--line)}
+.blog-list h2{margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.015em}
+.blog-list h2 a{color:var(--foreground)}.blog-list h2 a:hover{color:var(--link)}
+.blog-list p{margin:0;font-size:15px;line-height:1.55;color:var(--text-3)}
+.blog-list .blog-when{margin:0 0 8px;font-size:13px;color:var(--muted-foreground)}
+.blog-more{margin-top:64px}.blog-more .blog-list{margin-top:16px}.blog-more .blog-list h2{font-size:18px}
+.blog-feed{margin:24px 0 0;font-size:14px}
+.post{margin-top:40px;font-size:17.5px;line-height:1.68;color:var(--text-2);overflow-wrap:break-word}
+.post p{margin:0 0 1.15em;text-wrap:pretty}
+.post strong{font-weight:600;color:var(--foreground)}
+.post a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.post hr{border:0;width:56px;height:1px;background:var(--border-strong);margin:44px auto}
+.post ol{list-style:decimal}.post ul{list-style:disc}.post ol,.post ul{margin:0 0 1.15em;padding-left:1.4em}.post li{margin:0 0 .6em}.post li::marker{color:var(--muted-foreground)}
+.post code{font-family:'Geist Mono',ui-monospace,monospace;font-size:.86em;background:var(--soft);border-radius:5px;padding:.12em .38em}
+.post-table{overflow-x:auto;margin:1.6em 0;border:1px solid var(--border-card);border-radius:12px}
+.post table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+.post th,.post td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.post th{font-weight:500;color:var(--muted-foreground);background:var(--raised)}
+.post td:not(:first-child){font-variant-numeric:tabular-nums}
+.post tbody tr:last-child td{border-bottom:0}
+.post sup{line-height:0;font-size:.72em}.post sup a{text-decoration:none;padding:0 2px}
+.post .footnotes{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--text-3)}
+.post .footnotes h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.post :target{scroll-margin-top:84px}
+@media (max-width:860px){.blog-sheet{padding:40px 22px 32px !important}.blog h1{font-size:30px}.post{font-size:17px}.post th,.post td{padding:9px 10px}}
