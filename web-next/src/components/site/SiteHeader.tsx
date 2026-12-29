@@ -3,7 +3,7 @@ import { Badge } from './ui'
 
 const ITEMS = [
   ['start', 'Get started', '/get-started'],
-  ['plugins', 'Plugins', '/plugins'],
+  ['plugins', 'Tools', '/plugins'],
   ['observatory', 'Observatory', '/observatory'],
   ['examples', 'Examples', '/examples'],
   ['stacks', 'Stacks', '/stacks'],

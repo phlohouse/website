@@ -1,6 +1,6 @@
-# Phlo Website
+# phlo Website
 
-Static website for [Phlo](https://github.com/phlohouse/phlo) — a modern data lakehouse platform.
+Static website for [phlo](https://github.com/phlohouse/phlo) — a modern data lakehouse platform.
 
 Deployed to GitHub Pages at `phlohouse.com`.
 

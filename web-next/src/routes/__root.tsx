@@ -19,7 +19,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Phlo is a plug-and-play lakehouse framework for Python. Install a package and its services, commands and Observatory panels appear.',
+          'phlo is a plug-and-play lakehouse framework for Python. Install a package and its services, commands and Observatory panels appear.',
       },
     ],
     links: [

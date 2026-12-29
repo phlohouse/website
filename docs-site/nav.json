@@ -25,14 +25,14 @@
       { "slug": "stack", "title": "Choose what it runs on", "pages": ["choose-your-stack", "set-up-observatory-locally", "run-a-puddle-or-pond", "share-a-puddle", "run-a-puddle-on-fly", "move-between-stacks", "keep-tables-in-your-bucket", "keep-tables-in-clickhouse", "add-a-tool", "run-phlo-on-airflow", "run-phlo-on-dbos"] },
       { "slug": "operate", "title": "Keep it running", "pages": ["monitor-and-debug", "see-what-a-table-is-built-from", "watch-in-a-terminal", "track-an-incident", "add-observability", "send-alerts", "troubleshoot-errors", "run-in-production", "put-a-version-live", "maintain-a-table", "back-up-and-restore", "manage-catalog-branches-and-migrations", "recover-a-failed-run", "upgrade-phlo", "use-phlo-in-scripts"] },
       { "slug": "secure", "title": "Protect it", "pages": ["secure-the-stack", "manage-secrets", "govern-a-data-product", "fill-a-data-catalogue", "collect-evidence", "retain-data"] },
-      { "slug": "extend", "title": "Add to Phlo", "pages": ["write-a-plugin"] }
+      { "slug": "extend", "title": "Add to phlo", "pages": ["write-a-plugin"] }
     ],
     "reference": [
       { "slug": "look-up", "title": "Look something up", "pages": ["cli", "configuration", "settings", "project-layout", "packages", "service-topology", "observatory-pages"] },
       { "slug": "write", "title": "Write pipelines", "pages": ["python-api", "sql-models", "helpers", "load-options", "quality-checks", "write-audit-publish", "adopt-history-table"] },
       { "slug": "access", "title": "Decide who may do what", "pages": ["auth-and-access", "access-policies", "security-details"] },
       { "slug": "servers", "title": "Run the servers", "pages": ["trino-settings", "change-generated-files", "backup-and-restore", "upgrade-details", "ducklake-details", "api-workers", "staging-promotions"] },
-      { "slug": "build", "title": "Build on Phlo", "pages": ["plugin-api", "hooks-and-events", "http-api"] },
+      { "slug": "build", "title": "Build on phlo", "pages": ["plugin-api", "hooks-and-events", "http-api"] },
       { "slug": "rely", "title": "What you can rely on", "pages": ["package-support", "stability-policy", "scale-envelope", "crash-recovery", "support-matrix", "release-qualification"] }
     ]
   },
