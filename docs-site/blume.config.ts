@@ -20,6 +20,8 @@ const moved = {
   '/learn/12-extending-phlo': '/guides/write-a-plugin',
   '/concepts/governance-and-datasets': '/concepts/governance-and-data-products',
   '/guides/govern-a-dataset': '/guides/govern-a-data-product',
+  '/guides/ask-phlo': '/guides/ask-flo',
+  '/guides/track-an-incident': '/guides/keep-track-of-a-problem',
   '/guides/deliver-exports': '/guides/export-files',
   '/guides/develop-natively': '/guides/test-a-project',
   '/guides/example-lakehouses': '/guides/choose-your-stack',
