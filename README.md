@@ -41,6 +41,15 @@ PHLO_DIR=../../phlo npm run dev              # preview a local phlo checkout
 
 Agents get `/llms.txt`, `/llms-full.txt`, a `.md` copy of every docs page and `/skill.md`.
 
+## Downloads of the phlo program
+
+`curl -fsSL https://phlohouse.com/install | bash` installs phlo. `scripts/phlo-program.sh` adds the installer and the small programs to the built site, from the GitHub releases of phlohouse/phlo that are called `program-VERSION`, and checks their SHA-256:
+
+- `/install` is the installer of the latest version.
+- `/download/latest/` and `/download/VERSION/` have `phlo-linux-x86_64` and `phlo-macos-arm64`.
+
+A new version shows up with the daily deploy. Run the deploy workflow to have it sooner.
+
 ## Stacks page data
 
 `web-next/src/data/stacks.json` holds the hand-researched organisations. `stacks-extra.json` (more organisations, and the tools each one's current job ads name) and `stacks-signals.json` (job-ad check, Hacker News hiring trends, Stack Overflow survey, migrations) are built from the stacks research DuckDB:

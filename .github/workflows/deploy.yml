@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Pick up documentation changes merged in phlohouse/phlo.
+  # Pick up documentation changes and new versions of the phlo program from phlohouse/phlo.
   schedule:
     - cron: '17 4 * * *'
 
@@ -43,6 +43,11 @@ jobs:
 
       - run: npm run build
         working-directory: docs-site
+
+      # Fails while phlohouse/phlo has published no program, so /install never leads nowhere.
+      - run: scripts/phlo-program.sh web-next/dist/client
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - uses: actions/upload-pages-artifact@v5
         with:

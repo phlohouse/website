@@ -42,3 +42,8 @@ jobs:
 
       - run: npx blume validate
         working-directory: docs-site
+
+      # Fails while phlohouse/phlo has published no program, so /install never leads nowhere.
+      - run: scripts/phlo-program.sh web-next/dist/client
+        env:
+          GH_TOKEN: ${{ github.token }}
